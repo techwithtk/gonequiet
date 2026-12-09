@@ -46,7 +46,10 @@ export function buildEvent(t: Transition, ctx: EventContext): AlertEvent {
   let message: string;
   if (inc.type === 'unreachable') {
     title = 'n8n is back';
-    message = `${instance} answered again after ${duration}. Runs missed while it was down are not held against workflows.`;
+    // The outage is longer than the alert was open: it began at the last good answer, not when the alert went out.
+    const lastOk = typeof inc.details.lastOkAt === 'string' ? Date.parse(inc.details.lastOkAt) : NaN;
+    const silent = Number.isFinite(lastOk) ? ` It had not answered for ${humanDuration(now - lastOk)}.` : '';
+    message = `${instance} is answering again.${silent} Runs missed while it was down are not held against workflows.`;
   } else if (t.resolution === 'deactivated') {
     title = `Closed: ${name}`;
     message = 'The workflow is no longer active, so it is no longer watched.';

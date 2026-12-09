@@ -57,6 +57,15 @@ test('closing wording differs for a reset, a deactivation and an outage ending',
   const back = build({ kind: 'closed', incident: outage, resolution: 'recovered' }, T0 + 5 * MIN);
   assert.equal(back.title, 'n8n is back');
   assert.equal(back.workflow, null);
+  assert.match(back.message, /^n8n\.test is answering again\. Runs missed/, 'no outage length is claimed when the last good answer is unknown');
+});
+
+test('"n8n is back" gives the time without an answer, not the shorter time the alert was open', () => {
+  // Last good answer at 09:59, alert sent at 10:00, answering again at 10:05.
+  const outage = incident({ key: 'unreachable:instance', type: 'unreachable', workflowId: null, workflowName: null, summary: 'No usable answer from n8n.', details: { lastOkAt: new Date(T0 - MIN).toISOString() } });
+  const back = build({ kind: 'closed', incident: outage, resolution: 'recovered' }, T0 + 5 * MIN);
+  assert.equal(back.message, 'n8n.test is answering again. It had not answered for 6 min. Runs missed while it was down are not held against workflows.');
+  assert.equal(back.durationSeconds, 5 * 60, 'durationSeconds stays the time the alert was open, as for every other recovery');
 });
 
 const alert: AlertEvent = build({ kind: 'opened', incident: incident() });
