@@ -18,7 +18,7 @@ No production n8n was contacted at any point. The n8n used was a throwaway local
 | `--once` and `--test-alert` | Work | Section 6 |
 | Real Slack, Discord and Telegram delivery; other n8n versions; long runs | **Not verified** | Section 8 |
 
-The end-to-end run exercised commit `71ea7e6`. One message string was changed afterwards in commit `fe00409` (Section 7, item 3). `git diff 71ea7e6 fe00409 -- src` shows that change and nothing else. One more change came after that: if the status-page port is already taken, gonequiet now says so and how to fix it, instead of printing a stack trace. It has a unit test and was checked by hand against a running demo. It was not part of the end-to-end run.
+The end-to-end run exercised commit `0a1c259`. One message string was changed afterwards in commit `bead255` (Section 7, item 3). `git diff 0a1c259 bead255 -- src` shows that change and nothing else. One more change came after that: if the status-page port is already taken, gonequiet now says so and how to fix it, instead of printing a stack trace. It has a unit test and was checked by hand against a running demo. It was not part of the end-to-end run.
 
 ## 1. Unit tests
 
@@ -445,7 +445,7 @@ How the GIF was made: one screenshot of the status page and one of the receiver'
 
 ## 4. `npx`
 
-The package is not on npm, so `npx gonequiet` was tested from the tarball that `npm pack` produces from the source of commit `fe00409`, installed into a new, empty folder.
+The package is not on npm, so `npx gonequiet` was tested from the tarball that `npm pack` produces from the source of commit `bead255`, installed into a new, empty folder.
 
 ```text
 $ npm pack
