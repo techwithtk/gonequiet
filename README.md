@@ -1,4 +1,5 @@
 > **Draft README.** Written as a starting point; rewrite it in your own voice before publishing.
+> Until the package is on npm, `npx gonequiet` does not exist. From this folder the same thing is `npm install && npm run build && node dist/src/cli.js --demo`.
 
 # gonequiet
 
@@ -35,7 +36,7 @@ Each alert is sent once. When the problem ends you get one recovery notice. If m
 
 ## How it decides what "should have run" means
 
-- **Schedule Trigger workflows:** the expected time comes from the trigger definition, so it is exact. With the default settings a missed run is reported 4 to 5 minutes after it was due: 1 minute of tolerance for n8n's own start-up jitter, one check interval, then a 2-minute grace period. All three are settings.
+- **Schedule Trigger workflows:** the expected time comes from the trigger definition, so it is exact. With the default settings a missed run is reported 4 to 5 minutes after it was due: up to 1 minute of built-in tolerance, because n8n starts each schedule at its own second within the minute, then one check interval and a 2-minute grace period. The check interval and the grace period are settings.
 - **Everything else (webhooks, app triggers, polling):** the usual gap between runs is learned from execution history and shown with a confidence level. The limit is built from the longest quiet spell already in the history, so nights and weekends that have happened before do not alert.
 - **Not enough history:** the workflow is shown as "learning" and never alerts.
 
@@ -160,6 +161,7 @@ The page has a JSON twin at `/api/status` and a `/healthz` endpoint that reports
 - It cannot verify workflows that are set to not save successful executions. They are shown as "cannot be verified"; failed runs are still watched.
 - Legacy Cron and Interval nodes and polling triggers are not parsed. Their rhythm is learned from history instead.
 - A learned rhythm can raise a false alarm the first time a workflow is quiet for longer than it has ever been.
+- Started right after n8n itself was down, it reports the runs n8n skipped during that time as missed. They are true, and they close when the workflows run again.
 - One n8n instance per process. No user accounts, no history charts.
 - It was tested end to end on n8n 2.50.8 only.
 
