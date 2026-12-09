@@ -19,7 +19,9 @@ A read-only watchdog that runs next to your self-hosted n8n. It alerts you when 
 
 <br>
 
-<img src="docs/green-to-red.gif" width="780" alt="The status page: a scheduled workflow goes from on time to gone quiet, and the missed-run alert arrives">
+<img src="docs/demo.gif" width="780" alt="The status page in the demo: all workflows on time, then one goes quiet, one starts failing and one returns nothing">
+
+<sub>Recorded from <code>gonequiet --demo</code>: 3½ minutes of a simulated n8n, sped up.</sub>
 
 </div>
 
@@ -61,8 +63,8 @@ If n8n runs on the same machine, use `N8N_URL=http://host.docker.internal:5678`.
 ## Features
 
 <p align="center">
-  <img src="docs/status-page.png" width="420" alt="Status page, light theme: one workflow has gone quiet, the others are on time">
-  <img src="docs/status-page-mixed-dark.png" width="420" alt="Status page, dark theme: empty results, failing, and quieter than usual">
+  <img src="docs/page-quiet.png" width="420" alt="Status page, light theme: one workflow has gone quiet and one has a failed run">
+  <img src="docs/page-mixed-dark.png" width="420" alt="Status page, dark theme: gone quiet, failing and empty results at once, and one workflow that cannot be checked">
 </p>
 
 ### ⏰ Missed runs, from the schedule itself
@@ -84,7 +86,7 @@ If the n8n API stops answering, you get one "n8n is not answering" alert, and th
 Each problem is sent once and closed once. A restart of gonequiet does not repeat an open alert. More than five changes in one check go out as one combined message.
 
 ### 📊 One status page
-Every active workflow with its state, a tape of recent runs, the last run and the next expected one. Light and dark themes, a JSON twin at `/api/status`, and `/healthz` for an uptime checker.
+Every active workflow with its state, a tape of recent runs, the last run and the next expected one. A failed run links straight to that execution in n8n. Workflows that cannot be checked for missed runs are listed apart, with the n8n setting that fixes it, and the headline never counts them as on time. Times show in your own timezone. Light and dark themes, a JSON twin at `/api/status`, and `/healthz` for an uptime checker.
 
 ## How it works
 
@@ -201,7 +203,7 @@ Other commands: `gonequiet --once` checks once, prints one line per workflow and
 ## Limits
 
 - It does not fix or restart anything.
-- Workflows set to not save successful executions cannot be verified. They show as "cannot be verified"; their failures are still watched.
+- Workflows set to not save successful executions cannot be checked for missed runs. They are listed under "Cannot be checked for missed runs"; their failures are still watched. In n8n, set the workflow's "Save successful production executions" setting to "Save" to have them checked.
 - Legacy Cron and Interval nodes and polling triggers are not parsed. Their rhythm is learned instead.
 - A learned rhythm can raise a false alarm the first time a workflow is quiet for longer than it has ever been.
 - Started right after n8n itself was down, it reports the runs n8n skipped during that time as missed. They are true, and they close when the workflows run again.

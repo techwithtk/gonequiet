@@ -114,6 +114,8 @@ export interface WorkflowStatus {
   /** Most recent production runs, oldest first. */
   recent: Run[];
   outputCheck: boolean;
+  /** False when the workflow is set to not save successful executions: only failed runs are on record. */
+  savesSuccess: boolean;
 }
 
 export interface Incident {

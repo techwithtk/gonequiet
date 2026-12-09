@@ -25,6 +25,8 @@ interface Sim {
   /** Seconds into the cycle → what the run does. Null = it does not run at all. History is always healthy. */
   outcome?: (phaseSec: number) => 'success' | 'error' | null;
   items?: (phaseSec: number | null, n: number) => number;
+  /** False: set to not save successful executions, as many real instances are. Only failed runs reach the list. */
+  savesSuccess?: false;
 }
 
 const schedule = (rule: Record<string, unknown>): N8nNode[] => [
@@ -50,6 +52,14 @@ const SIMS: Sim[] = [
   { id: 'demo6', name: 'Weekly revenue report', nodes: schedule({ field: 'weeks', weeksInterval: 1, triggerAtDay: [1], triggerAtHour: 9 }), mode: 'trigger', historyMs: 70 * DAY },
   { id: 'demo7', name: 'Contact form to Slack', nodes: webhook('contact-form'), mode: 'webhook', historyMs: 16 * DAY },
   { id: 'demo8', name: 'Refund to ledger', nodes: webhook('refund'), mode: 'webhook', historyMs: 2 * DAY },
+  {
+    id: 'demo9',
+    name: 'Daily social post',
+    nodes: schedule({ field: 'days', daysInterval: 1, triggerAtHour: 9, triggerAtMinute: 0 }),
+    mode: 'trigger',
+    historyMs: 30 * DAY,
+    savesSuccess: false,
+  },
 ];
 
 /** Small deterministic generator, so the demo looks the same on every run. */
@@ -135,6 +145,7 @@ export class DemoN8n implements N8nApi {
       if (status === null) continue; // this run never happens: the silent failure
       const n = (this.counters.get(sim.id) ?? 0) + 1;
       this.counters.set(sim.id, n);
+      if (status === 'success' && sim.savesSuccess === false) continue; // it ran, but n8n kept no record of it
       const id = ++this.seq;
       const startedAt = at + Math.floor(this.rand() * 400);
       const took = status === 'error' ? 300 + Math.floor(this.rand() * 500) : 600 + Math.floor(this.rand() * 2400);
@@ -154,7 +165,7 @@ export class DemoN8n implements N8nApi {
 
   async listActiveWorkflows(): Promise<ApiWorkflow[]> {
     const updatedAt = new Date(this.startedAt - 90 * DAY).toISOString();
-    return SIMS.map((s) => ({ id: s.id, name: s.name, active: true, nodes: s.nodes, activeVersion: { nodes: s.nodes }, settings: {}, tags: (s.tags ?? []).map((name) => ({ name })), updatedAt }));
+    return SIMS.map((s) => ({ id: s.id, name: s.name, active: true, nodes: s.nodes, activeVersion: { nodes: s.nodes }, settings: s.savesSuccess === false ? { saveDataSuccessExecution: 'none' } : {}, tags: (s.tags ?? []).map((name) => ({ name })), updatedAt }));
   }
 
   async listExecutions(opts: { workflowId?: string; limit: number; cursor?: string }): Promise<ExecutionPage> {

@@ -16,12 +16,13 @@ test('demo: one full cycle raises each alert once and recovers each once', async
 
   await dog.tick();
   const first = dog.snapshot();
-  assert.equal(first.workflows.length, 8);
+  assert.equal(first.workflows.length, 9);
   assert.deepEqual(
     first.workflows.map((w) => `${w.name}: ${w.state}`).sort(),
     [
       'Abandoned cart emails: ok',
       'Contact form to Slack: ok',
+      'Daily social post: unknown', // set to not save successful runs, so a missed run cannot be seen
       'Hourly support digest: ok',
       'Invoice reminders: ok',
       'Lead intake to CRM: ok',

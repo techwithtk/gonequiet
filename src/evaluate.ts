@@ -260,6 +260,7 @@ export function evaluateWorkflow(wf: WorkflowRecord, ctx: EvalContext): { status
       openAlerts: conditions.map((c) => c.type),
       recent: prod.slice(-30),
       outputCheck,
+      savesSuccess: wf.savesSuccess,
     },
   };
 }

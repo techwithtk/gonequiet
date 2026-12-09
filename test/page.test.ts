@@ -57,6 +57,57 @@ test('page: a quiet workflow is the headline, sorted first, with the reason', as
   assert.match(html, /Missed run: Zulu broken/, 'the alert is in the change log');
 });
 
+test('page: failed runs lead the headline, and workflows that cannot be checked are grouped once, never called on time', async () => {
+  const noSave = { settings: { saveDataSuccessExecution: 'none' } };
+  const s = await snapshotWith((api) => {
+    api.addWorkflow('wf1', 'Post scheduler', scheduleNodes({ field: 'hours', hoursInterval: 1 }), noSave);
+    api.addRun('wf1', T0 - 2 * 60 * MIN, 'error');
+    api.addRun('wf1', T0 - 60 * MIN, 'error');
+    api.addWorkflow('wf2', 'Carousel poster', scheduleNodes({ field: 'hours', hoursInterval: 1 }), noSave);
+    api.addWorkflow('wf3', 'News digest', scheduleNodes({ field: 'hours', hoursInterval: 1 }), noSave);
+    api.addWorkflow('wf4', 'Lead intake', scheduleNodes({ field: 'minutes', minutesInterval: 5 }));
+    api.addRun('wf4', T0 - 10 * SEC);
+  });
+  const html = renderPage(s);
+  assert.match(html, /<h1>1 workflow failed its last run\.<\/h1>/);
+  assert.ok(!html.includes('Everything is running'), 'no claim that everything runs while runs fail or cannot be checked');
+  assert.match(html, /4 active workflows watched: 1 failed recently, 1 on time\. 2 of 4 cannot be checked for missed runs yet \(2 do not save successful runs\)\./);
+  // the failing workflow: a link straight to the failed execution, and honest labels for what is not saved
+  assert.match(html, /<a class="act" href="[^"]*\/workflow\/wf1\/executions\/\d+" rel="noopener">Open failed run<\/a>/);
+  assert.match(html, /Last saved run/);
+  assert.match(html, /<b>cannot tell<\/b><small>successful runs are not saved<\/small>/);
+  // the two that cannot be checked: one heading, one explanation with the n8n fix, one line each
+  assert.match(html, /Cannot be checked for missed runs \(2\)/);
+  assert.equal(html.split('Save successful production executions').length - 1, 1, 'the fix is explained once');
+  assert.equal(html.split('set to not save successful executions').length - 1, 1, 'the reason is not repeated per workflow');
+  assert.match(html, /<li><a class="name" href="[^"]*\/workflow\/wf2"[^>]*>Carousel poster<\/a>.*no failed run on record/);
+  assert.ok(!html.includes('<b>not known</b>'), 'no bare "not known"');
+});
+
+test('page: with nothing failing but some workflows unchecked, the headline does not claim everything ran', async () => {
+  const s = await snapshotWith((api) => {
+    api.addWorkflow('wf1', 'Lead intake', scheduleNodes({ field: 'minutes', minutesInterval: 5 }));
+    api.addRun('wf1', T0 - 10 * SEC);
+    api.addWorkflow('wf2', 'Stripe hook', webhookNodes());
+  });
+  const html = renderPage(s);
+  assert.match(html, /<h1>No failed runs\. Everything checked is on time\.<\/h1>/);
+  assert.match(html, /<div class="hero learning">/, 'not shown in the all-clear colour');
+  assert.match(html, /1 of 2 cannot be checked for missed runs yet \(1 still learning its rhythm\)\./);
+  assert.match(html, /<b>not yet<\/b><small>learning from 0 runs<\/small>/);
+});
+
+test('page: times carry their moment so the page can show them in the reader\'s timezone', async () => {
+  const s = await snapshotWith((api) => {
+    api.addWorkflow('wf1', 'Lead intake', scheduleNodes({ field: 'minutes', minutesInterval: 5 }));
+    api.addRun('wf1', T0 - 10 * SEC);
+  });
+  const html = renderPage(s);
+  assert.match(html, new RegExp(`<time datetime="${new Date(T0 - 10 * SEC).toISOString()}" data-local="clock">`));
+  assert.match(html, /times in <span id="tz">/);
+  assert.match(html, /function localTimes\(\)/);
+});
+
 test('page: workflow names and errors are escaped', async () => {
   const s = await snapshotWith((api) => {
     api.addWorkflow('wf1', '<script>alert(1)</script> "x" & y', scheduleNodes({ field: 'minutes', minutesInterval: 5 }));
