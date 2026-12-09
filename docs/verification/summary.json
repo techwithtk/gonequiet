@@ -1,0 +1,90 @@
+{
+  "results": [
+    {
+      "name": "no alert during the first 5.5 minutes",
+      "pass": true,
+      "detail": "0 event(s)"
+    },
+    {
+      "name": "broken workflow still reports active in the n8n API",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "missed-run alert received",
+      "pass": true,
+      "detail": "166 s"
+    },
+    {
+      "name": "recovery notice received after the fix",
+      "pass": true,
+      "detail": "73 s"
+    },
+    {
+      "name": "short restart did not raise an \"unreachable\" alert",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "empty-success alert received",
+      "pass": true,
+      "detail": "108 s"
+    },
+    {
+      "name": "error-streak alert received",
+      "pass": true,
+      "detail": "168 s"
+    },
+    {
+      "name": "error-streak recovery received",
+      "pass": true,
+      "detail": "50 s"
+    },
+    {
+      "name": "empty-success recovery received",
+      "pass": true,
+      "detail": "50 s"
+    },
+    {
+      "name": "unreachable alert received",
+      "pass": true,
+      "detail": "60 s"
+    },
+    {
+      "name": "\"n8n is back\" notice received",
+      "pass": true,
+      "detail": "12 s"
+    },
+    {
+      "name": "no further alerts in the 200 s after the outage (no alert storm)",
+      "pass": true,
+      "detail": "0 extra"
+    },
+    {
+      "name": "each alert and each recovery was sent exactly once",
+      "pass": true,
+      "detail": "{\"alert missed_run Lead intake to CRM\":1,\"recovery missed_run Lead intake to CRM\":1,\"alert empty_success Abandoned cart emails\":1,\"alert error_streak Invoice reminders\":1,\"recovery empty_success Abandoned cart emails\":1,\"recovery error_streak Invoice reminders\":1,\"alert unreachable\":1,\"recovery unreachable\":1}"
+    },
+    {
+      "name": "webhook, Slack, Discord and Telegram mocks each got every message",
+      "pass": true,
+      "detail": "{\"webhook\":8,\"slack\":8,\"discord\":8,\"telegram\":8}"
+    }
+  ],
+  "tally": {
+    "alert missed_run Lead intake to CRM": 1,
+    "recovery missed_run Lead intake to CRM": 1,
+    "alert empty_success Abandoned cart emails": 1,
+    "alert error_streak Invoice reminders": 1,
+    "recovery empty_success Abandoned cart emails": 1,
+    "recovery error_streak Invoice reminders": 1,
+    "alert unreachable": 1,
+    "recovery unreachable": 1
+  },
+  "perChannel": {
+    "webhook": 8,
+    "slack": 8,
+    "discord": 8,
+    "telegram": 8
+  }
+}

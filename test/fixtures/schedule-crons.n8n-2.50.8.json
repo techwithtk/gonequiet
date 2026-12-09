@@ -1,0 +1,267 @@
+{
+  "source": "n8n-nodes-base 2.50.8: NodeHelpers.getNodeParameters + withIntervalDefaults + toCronExpression + intervalToRecurrence",
+  "recordedAt": "2026-12-08",
+  "cases": [
+    {
+      "stored": {},
+      "n8nCron": "4 0 0 * * *",
+      "recurrence": {
+        "activated": false
+      }
+    },
+    {
+      "stored": {
+        "field": "seconds"
+      },
+      "n8nCron": "*/30 * * * * *",
+      "recurrence": {
+        "activated": false
+      }
+    },
+    {
+      "stored": {
+        "field": "seconds",
+        "secondsInterval": 10
+      },
+      "n8nCron": "*/10 * * * * *",
+      "recurrence": {
+        "activated": false
+      }
+    },
+    {
+      "stored": {
+        "field": "minutes"
+      },
+      "n8nCron": "4 */5 * * * *",
+      "recurrence": {
+        "activated": false
+      }
+    },
+    {
+      "stored": {
+        "field": "minutes",
+        "minutesInterval": 1
+      },
+      "n8nCron": "4 */1 * * * *",
+      "recurrence": {
+        "activated": false
+      }
+    },
+    {
+      "stored": {
+        "field": "minutes",
+        "minutesInterval": 15
+      },
+      "n8nCron": "4 */15 * * * *",
+      "recurrence": {
+        "activated": false
+      }
+    },
+    {
+      "stored": {
+        "field": "minutes",
+        "minutesInterval": 7
+      },
+      "n8nCron": "4 * * * * *",
+      "recurrence": {
+        "activated": true,
+        "index": 0,
+        "intervalSize": 7,
+        "typeInterval": "minutes"
+      }
+    },
+    {
+      "stored": {
+        "field": "minutes",
+        "minutesInterval": 45
+      },
+      "n8nCron": "4 * * * * *",
+      "recurrence": {
+        "activated": true,
+        "index": 0,
+        "intervalSize": 45,
+        "typeInterval": "minutes"
+      }
+    },
+    {
+      "stored": {
+        "field": "hours"
+      },
+      "n8nCron": "4 0 */1 * * *",
+      "recurrence": {
+        "activated": false
+      }
+    },
+    {
+      "stored": {
+        "field": "hours",
+        "hoursInterval": 6,
+        "triggerAtMinute": 30
+      },
+      "n8nCron": "4 30 */6 * * *",
+      "recurrence": {
+        "activated": true,
+        "index": 0,
+        "intervalSize": 6,
+        "typeInterval": "hours"
+      }
+    },
+    {
+      "stored": {
+        "field": "hours",
+        "hoursInterval": 5
+      },
+      "n8nCron": "4 0 * * * *",
+      "recurrence": {
+        "activated": true,
+        "index": 0,
+        "intervalSize": 5,
+        "typeInterval": "hours"
+      }
+    },
+    {
+      "stored": {
+        "field": "days"
+      },
+      "n8nCron": "4 0 0 * * *",
+      "recurrence": {
+        "activated": false
+      }
+    },
+    {
+      "stored": {
+        "field": "days",
+        "triggerAtHour": 9,
+        "triggerAtMinute": 15
+      },
+      "n8nCron": "4 15 9 * * *",
+      "recurrence": {
+        "activated": false
+      }
+    },
+    {
+      "stored": {
+        "field": "days",
+        "daysInterval": 3,
+        "triggerAtHour": 6
+      },
+      "n8nCron": "4 0 6 * * *",
+      "recurrence": {
+        "activated": true,
+        "index": 0,
+        "intervalSize": 3,
+        "typeInterval": "days"
+      }
+    },
+    {
+      "stored": {
+        "field": "weeks"
+      },
+      "n8nCron": "4 0 0 * * 0",
+      "recurrence": {
+        "activated": false
+      }
+    },
+    {
+      "stored": {
+        "field": "weeks",
+        "triggerAtDay": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "triggerAtHour": 8
+      },
+      "n8nCron": "4 0 8 * * 1,2,3,4,5",
+      "recurrence": {
+        "activated": false
+      }
+    },
+    {
+      "stored": {
+        "field": "weeks",
+        "weeksInterval": 2,
+        "triggerAtDay": [
+          1,
+          4
+        ],
+        "triggerAtHour": 9
+      },
+      "n8nCron": "4 0 9 * * 1,4",
+      "recurrence": {
+        "activated": true,
+        "index": 0,
+        "intervalSize": 2,
+        "typeInterval": "weeks"
+      }
+    },
+    {
+      "stored": {
+        "field": "months"
+      },
+      "n8nCron": "4 0 0 1 */1 *",
+      "recurrence": {
+        "activated": false
+      }
+    },
+    {
+      "stored": {
+        "field": "months",
+        "triggerAtDayOfMonth": 15,
+        "triggerAtHour": 7
+      },
+      "n8nCron": "4 0 7 15 */1 *",
+      "recurrence": {
+        "activated": false
+      }
+    },
+    {
+      "stored": {
+        "field": "months",
+        "monthsInterval": 3
+      },
+      "n8nCron": "4 0 0 1 */3 *",
+      "recurrence": {
+        "activated": true,
+        "index": 0,
+        "intervalSize": 3,
+        "typeInterval": "months"
+      }
+    },
+    {
+      "stored": {
+        "field": "months",
+        "monthsInterval": 5
+      },
+      "n8nCron": "4 0 0 1 * *",
+      "recurrence": {
+        "activated": true,
+        "index": 0,
+        "intervalSize": 5,
+        "typeInterval": "months"
+      }
+    },
+    {
+      "stored": {
+        "field": "cronExpression",
+        "expression": "0 9 * * 1-5"
+      },
+      "n8nCron": "0 9 * * 1-5",
+      "recurrence": {
+        "activated": false
+      }
+    },
+    {
+      "stored": {
+        "field": "cronExpression",
+        "expression": "0 */10 * * * *"
+      },
+      "n8nCron": "0 */10 * * * *",
+      "recurrence": {
+        "activated": false
+      }
+    }
+  ]
+}

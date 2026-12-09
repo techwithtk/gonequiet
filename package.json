@@ -1,0 +1,43 @@
+{
+  "name": "gonequiet",
+  "version": "0.1.0",
+  "description": "Watchdog for self-hosted n8n that runs outside n8n: alerts when a workflow stops firing, fails in a row, or keeps succeeding with zero items. Unofficial community project.",
+  "license": "MIT",
+  "author": "Taufique Khan",
+  "type": "module",
+  "bin": {
+    "gonequiet": "dist/src/cli.js"
+  },
+  "files": [
+    "dist/src",
+    "README.md",
+    "LICENSE",
+    ".env.example"
+  ],
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/cli.js",
+    "test": "npm run build && node --test \"dist/test/*.test.js\"",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "n8n",
+    "monitoring",
+    "watchdog",
+    "alerting",
+    "dead-mans-switch",
+    "self-hosted",
+    "workflow-automation",
+    "status-page"
+  ],
+  "dependencies": {
+    "croner": "^11.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.0"
+  }
+}

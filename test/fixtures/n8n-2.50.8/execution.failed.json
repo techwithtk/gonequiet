@@ -1,0 +1,340 @@
+{
+  "id": "59",
+  "finished": false,
+  "mode": "trigger",
+  "retryOf": null,
+  "retrySuccessId": null,
+  "status": "error",
+  "createdAt": "2026-12-09T10:31:38.128Z",
+  "startedAt": "2026-12-09T10:31:38.133Z",
+  "stoppedAt": "2026-12-09T10:31:38.144Z",
+  "deletedAt": null,
+  "workflowId": "qb8IkWBHmIO6domX",
+  "waitTill": null,
+  "storedAt": "db",
+  "tracingContext": null,
+  "deduplicationKey": "2:2026-12-09T10:31:38.111Z",
+  "jsonSizeBytes": 5000,
+  "binaryDataSizeBytes": 0,
+  "workflowVersionId": "5b9a82c8-3301-4839-9255-4e20a6360aa3",
+  "usedPrivateCredentials": false,
+  "data": {
+    "version": 1,
+    "startData": {},
+    "resultData": {
+      "error": {
+        "name": "NodeApiError",
+        "level": "warning",
+        "shouldReport": true,
+        "description": "billing API is down",
+        "tags": {},
+        "timestamp": 1796812298143,
+        "context": {
+          "itemIndex": 0,
+          "request": {
+            "headers": {
+              "accept": "application/json,text/html,application/xhtml+xml,application/xml,text/*;q=0.9, image/*;q=0.8, */*;q=0.7"
+            },
+            "method": "GET",
+            "uri": "http://127.0.0.1:8378/upstream/invoices",
+            "gzip": true,
+            "rejectUnauthorized": true,
+            "followRedirect": true,
+            "resolveWithFullResponse": true,
+            "sendCredentialsOnCrossOriginRedirect": true,
+            "followAllRedirects": true,
+            "timeout": 300000,
+            "encoding": null,
+            "json": false,
+            "useStream": true
+          }
+        },
+        "functionality": "regular",
+        "node": {
+          "id": "n1",
+          "name": "Fetch unpaid invoices",
+          "type": "n8n-nodes-base.httpRequest",
+          "typeVersion": 4.2,
+          "position": [
+            220,
+            0
+          ],
+          "parameters": {
+            "curlImport": "",
+            "method": "GET",
+            "url": "http://127.0.0.1:8378/upstream/invoices",
+            "authentication": "none",
+            "provideSslCertificates": false,
+            "sendQuery": false,
+            "sendHeaders": false,
+            "sendBody": false,
+            "options": {},
+            "infoMessage": ""
+          }
+        },
+        "messages": [
+          "500 - \"{\\\"error\\\":\\\"billing API is down\\\"}\""
+        ],
+        "httpCode": "500",
+        "message": "The service was not able to process your request",
+        "stack": "NodeApiError: The service was not able to process your request\n    at ExecuteContext.execute (/private/tmp/claude-501/s/665998599589/scratchpad/n8n-throwaway/node_modules/n8n-nodes-base/nodes/HttpRequest/V3/HttpRequestV3.node.ts:915:16)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at WorkflowExecute.executeNode (/private/tmp/claude-501/s/665998599589/scratchpad/n8n-throwaway/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:1168:8)\n    at WorkflowExecute.runNode (/private/tmp/claude-501/s/665998599589/scratchpad/n8n-throwaway/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:1470:11)\n    at /private/tmp/claude-501/s/665998599589/scratchpad/n8n-throwaway/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:2609:27\n    at /private/tmp/claude-501/s/665998599589/scratchpad/n8n-throwaway/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:2934:11"
+      },
+      "runData": {
+        "Schedule": [
+          {
+            "startTime": 1796812298138,
+            "executionIndex": 0,
+            "source": [],
+            "hints": [],
+            "executionTime": 0,
+            "executionStatus": "success",
+            "data": {
+              "main": [
+                [
+                  {
+                    "json": {
+                      "timestamp": "2026-12-09T11:31:38.111+01:00",
+                      "Readable date": "December 9th 2026, 11:31:38 am",
+                      "Readable time": "11:31:38 am",
+                      "Day of week": "Wednesday",
+                      "Year": "2026",
+                      "Month": "December",
+                      "Day of month": "09",
+                      "Hour": "11",
+                      "Minute": "31",
+                      "Second": "38",
+                      "Timezone": "Europe/Berlin (UTC+01:00)"
+                    },
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        "Fetch unpaid invoices": [
+          {
+            "startTime": 1796812298138,
+            "executionIndex": 1,
+            "source": [
+              {
+                "previousNode": "Schedule",
+                "previousNodeOutput": 0,
+                "previousNodeRun": 0
+              }
+            ],
+            "hints": [],
+            "executionTime": 6,
+            "executionStatus": "error",
+            "error": {
+              "name": "NodeApiError",
+              "level": "warning",
+              "shouldReport": true,
+              "description": "billing API is down",
+              "tags": {},
+              "timestamp": 1796812298143,
+              "context": {
+                "itemIndex": 0,
+                "request": {
+                  "headers": {
+                    "accept": "application/json,text/html,application/xhtml+xml,application/xml,text/*;q=0.9, image/*;q=0.8, */*;q=0.7"
+                  },
+                  "method": "GET",
+                  "uri": "http://127.0.0.1:8378/upstream/invoices",
+                  "gzip": true,
+                  "rejectUnauthorized": true,
+                  "followRedirect": true,
+                  "resolveWithFullResponse": true,
+                  "sendCredentialsOnCrossOriginRedirect": true,
+                  "followAllRedirects": true,
+                  "timeout": 300000,
+                  "encoding": null,
+                  "json": false,
+                  "useStream": true
+                }
+              },
+              "functionality": "regular",
+              "node": {
+                "id": "n1",
+                "name": "Fetch unpaid invoices",
+                "type": "n8n-nodes-base.httpRequest",
+                "typeVersion": 4.2,
+                "position": [
+                  220,
+                  0
+                ],
+                "parameters": {
+                  "curlImport": "",
+                  "method": "GET",
+                  "url": "http://127.0.0.1:8378/upstream/invoices",
+                  "authentication": "none",
+                  "provideSslCertificates": false,
+                  "sendQuery": false,
+                  "sendHeaders": false,
+                  "sendBody": false,
+                  "options": {},
+                  "infoMessage": ""
+                }
+              },
+              "messages": [
+                "500 - \"{\\\"error\\\":\\\"billing API is down\\\"}\""
+              ],
+              "httpCode": "500",
+              "message": "The service was not able to process your request",
+              "stack": "NodeApiError: The service was not able to process your request\n    at ExecuteContext.execute (/private/tmp/claude-501/s/665998599589/scratchpad/n8n-throwaway/node_modules/n8n-nodes-base/nodes/HttpRequest/V3/HttpRequestV3.node.ts:915:16)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at WorkflowExecute.executeNode (/private/tmp/claude-501/s/665998599589/scratchpad/n8n-throwaway/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:1168:8)\n    at WorkflowExecute.runNode (/private/tmp/claude-501/s/665998599589/scratchpad/n8n-throwaway/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:1470:11)\n    at /private/tmp/claude-501/s/665998599589/scratchpad/n8n-throwaway/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:2609:27\n    at /private/tmp/claude-501/s/665998599589/scratchpad/n8n-throwaway/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:2934:11"
+            }
+          }
+        ]
+      },
+      "lastNodeExecuted": "Fetch unpaid invoices"
+    },
+    "executionData": {
+      "contextData": {},
+      "nodeExecutionStack": [
+        {
+          "node": {
+            "id": "n1",
+            "name": "Fetch unpaid invoices",
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.2,
+            "position": [
+              220,
+              0
+            ],
+            "parameters": {
+              "curlImport": "",
+              "method": "GET",
+              "url": "http://127.0.0.1:8378/upstream/invoices",
+              "authentication": "none",
+              "provideSslCertificates": false,
+              "sendQuery": false,
+              "sendHeaders": false,
+              "sendBody": false,
+              "options": {},
+              "infoMessage": ""
+            }
+          },
+          "data": {
+            "main": [
+              [
+                {
+                  "json": {
+                    "timestamp": "2026-12-09T11:31:38.111+01:00",
+                    "Readable date": "December 9th 2026, 11:31:38 am",
+                    "Readable time": "11:31:38 am",
+                    "Day of week": "Wednesday",
+                    "Year": "2026",
+                    "Month": "December",
+                    "Day of month": "09",
+                    "Hour": "11",
+                    "Minute": "31",
+                    "Second": "38",
+                    "Timezone": "Europe/Berlin (UTC+01:00)"
+                  },
+                  "pairedItem": {
+                    "item": 0
+                  }
+                }
+              ]
+            ]
+          },
+          "source": {
+            "main": [
+              {
+                "previousNode": "Schedule",
+                "previousNodeOutput": 0,
+                "previousNodeRun": 0
+              }
+            ]
+          }
+        }
+      ],
+      "metadata": {},
+      "waitingExecution": {},
+      "waitingExecutionSource": {},
+      "runtimeData": {
+        "version": 1,
+        "establishedAt": 1796812298121,
+        "source": "trigger",
+        "triggerNode": {
+          "name": "Schedule",
+          "type": "n8n-nodes-base.scheduleTrigger"
+        },
+        "redaction": {
+          "version": 2,
+          "production": false,
+          "manual": false
+        }
+      }
+    },
+    "binaryDataAccess": []
+  },
+  "customData": {},
+  "workflowData": {
+    "id": "qb8IkWBHmIO6domX",
+    "name": "Invoice reminders",
+    "nodes": [
+      {
+        "id": "t1",
+        "name": "Schedule",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.3,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "notice": "",
+          "rule": {
+            "interval": [
+              {
+                "field": "minutes",
+                "minutesInterval": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "n1",
+        "name": "Fetch unpaid invoices",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          220,
+          0
+        ],
+        "parameters": {
+          "curlImport": "",
+          "method": "GET",
+          "url": "http://127.0.0.1:8378/upstream/invoices",
+          "authentication": "none",
+          "provideSslCertificates": false,
+          "sendQuery": false,
+          "sendHeaders": false,
+          "sendBody": false,
+          "options": {},
+          "infoMessage": ""
+        }
+      }
+    ],
+    "connections": {
+      "Schedule": {
+        "main": [
+          [
+            {
+              "node": "Fetch unpaid invoices",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1"
+    }
+  }
+}

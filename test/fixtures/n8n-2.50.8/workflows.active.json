@@ -1,0 +1,1566 @@
+{
+  "data": [
+    {
+      "id": "1nAz849l3dfQolhv",
+      "name": "Inventory sync",
+      "active": true,
+      "activeVersionId": "93d15ed7-03ef-4fac-8d70-78325d819ccc",
+      "createdAt": "2026-12-09T10:17:38.136Z",
+      "updatedAt": "2026-12-09T10:17:38.136Z",
+      "isArchived": false,
+      "versionId": "93d15ed7-03ef-4fac-8d70-78325d819ccc",
+      "triggerCount": 1,
+      "nodes": [
+        {
+          "id": "t1",
+          "name": "Schedule",
+          "type": "n8n-nodes-base.scheduleTrigger",
+          "typeVersion": 1.3,
+          "position": [
+            0,
+            0
+          ],
+          "parameters": {
+            "rule": {
+              "interval": [
+                {
+                  "field": "minutes",
+                  "minutesInterval": 2
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "n1",
+          "name": "Shape record",
+          "type": "n8n-nodes-base.set",
+          "typeVersion": 3.4,
+          "position": [
+            220,
+            0
+          ],
+          "parameters": {
+            "assignments": {
+              "assignments": [
+                {
+                  "id": "x1",
+                  "name": "ok",
+                  "value": "yes",
+                  "type": "string"
+                }
+              ]
+            },
+            "options": {}
+          }
+        }
+      ],
+      "connections": {
+        "Schedule": {
+          "main": [
+            [
+              {
+                "node": "Shape record",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        }
+      },
+      "settings": {
+        "executionOrder": "v1"
+      },
+      "tags": [],
+      "activeVersion": {
+        "versionId": "93d15ed7-03ef-4fac-8d70-78325d819ccc",
+        "workflowId": "1nAz849l3dfQolhv",
+        "nodes": [
+          {
+            "id": "t1",
+            "name": "Schedule",
+            "type": "n8n-nodes-base.scheduleTrigger",
+            "typeVersion": 1.3,
+            "position": [
+              0,
+              0
+            ],
+            "parameters": {
+              "rule": {
+                "interval": [
+                  {
+                    "field": "minutes",
+                    "minutesInterval": 2
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "n1",
+            "name": "Shape record",
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+              220,
+              0
+            ],
+            "parameters": {
+              "assignments": {
+                "assignments": [
+                  {
+                    "id": "x1",
+                    "name": "ok",
+                    "value": "yes",
+                    "type": "string"
+                  }
+                ]
+              },
+              "options": {}
+            }
+          }
+        ],
+        "connections": {
+          "Schedule": {
+            "main": [
+              [
+                {
+                  "node": "Shape record",
+                  "type": "main",
+                  "index": 0
+                }
+              ]
+            ]
+          }
+        },
+        "name": null,
+        "description": null,
+        "autosaved": false,
+        "createdAt": "2026-12-09T10:17:38.137Z",
+        "updatedAt": "2026-12-09T10:17:38.137Z"
+      }
+    },
+    {
+      "id": "4CcJfvxQa9keQnW3",
+      "name": "Review requests",
+      "active": true,
+      "activeVersionId": "489bc1d8-ef04-499f-bb1b-a6615e8663c4",
+      "createdAt": "2026-12-09T10:17:38.157Z",
+      "updatedAt": "2026-12-09T10:17:38.157Z",
+      "isArchived": false,
+      "versionId": "489bc1d8-ef04-499f-bb1b-a6615e8663c4",
+      "triggerCount": 1,
+      "nodes": [
+        {
+          "id": "t1",
+          "name": "Schedule",
+          "type": "n8n-nodes-base.scheduleTrigger",
+          "typeVersion": 1.3,
+          "position": [
+            0,
+            0
+          ],
+          "parameters": {
+            "rule": {
+              "interval": [
+                {
+                  "field": "minutes",
+                  "minutesInterval": 7
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "n1",
+          "name": "Shape record",
+          "type": "n8n-nodes-base.set",
+          "typeVersion": 3.4,
+          "position": [
+            220,
+            0
+          ],
+          "parameters": {
+            "assignments": {
+              "assignments": [
+                {
+                  "id": "x1",
+                  "name": "ok",
+                  "value": "yes",
+                  "type": "string"
+                }
+              ]
+            },
+            "options": {}
+          }
+        }
+      ],
+      "connections": {
+        "Schedule": {
+          "main": [
+            [
+              {
+                "node": "Shape record",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        }
+      },
+      "settings": {
+        "executionOrder": "v1"
+      },
+      "tags": [],
+      "activeVersion": {
+        "versionId": "489bc1d8-ef04-499f-bb1b-a6615e8663c4",
+        "workflowId": "4CcJfvxQa9keQnW3",
+        "nodes": [
+          {
+            "id": "t1",
+            "name": "Schedule",
+            "type": "n8n-nodes-base.scheduleTrigger",
+            "typeVersion": 1.3,
+            "position": [
+              0,
+              0
+            ],
+            "parameters": {
+              "rule": {
+                "interval": [
+                  {
+                    "field": "minutes",
+                    "minutesInterval": 7
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "n1",
+            "name": "Shape record",
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+              220,
+              0
+            ],
+            "parameters": {
+              "assignments": {
+                "assignments": [
+                  {
+                    "id": "x1",
+                    "name": "ok",
+                    "value": "yes",
+                    "type": "string"
+                  }
+                ]
+              },
+              "options": {}
+            }
+          }
+        ],
+        "connections": {
+          "Schedule": {
+            "main": [
+              [
+                {
+                  "node": "Shape record",
+                  "type": "main",
+                  "index": 0
+                }
+              ]
+            ]
+          }
+        },
+        "name": null,
+        "description": null,
+        "autosaved": false,
+        "createdAt": "2026-12-09T10:17:38.157Z",
+        "updatedAt": "2026-12-09T10:17:38.157Z"
+      }
+    },
+    {
+      "id": "JFiQr3dacGFg4clO",
+      "name": "Month-end close",
+      "active": true,
+      "activeVersionId": "8d2c5d66-5a04-481c-90ae-d583207dc96f",
+      "createdAt": "2026-12-09T10:17:38.240Z",
+      "updatedAt": "2026-12-09T10:17:38.240Z",
+      "isArchived": false,
+      "versionId": "8d2c5d66-5a04-481c-90ae-d583207dc96f",
+      "triggerCount": 1,
+      "nodes": [
+        {
+          "id": "t1",
+          "name": "Schedule",
+          "type": "n8n-nodes-base.scheduleTrigger",
+          "typeVersion": 1.3,
+          "position": [
+            0,
+            0
+          ],
+          "parameters": {
+            "rule": {
+              "interval": [
+                {
+                  "field": "cronExpression",
+                  "expression": "30 6 1 * *"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "n1",
+          "name": "Shape record",
+          "type": "n8n-nodes-base.set",
+          "typeVersion": 3.4,
+          "position": [
+            220,
+            0
+          ],
+          "parameters": {
+            "assignments": {
+              "assignments": [
+                {
+                  "id": "x1",
+                  "name": "ok",
+                  "value": "yes",
+                  "type": "string"
+                }
+              ]
+            },
+            "options": {}
+          }
+        }
+      ],
+      "connections": {
+        "Schedule": {
+          "main": [
+            [
+              {
+                "node": "Shape record",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        }
+      },
+      "settings": {
+        "executionOrder": "v1"
+      },
+      "tags": [],
+      "activeVersion": {
+        "versionId": "8d2c5d66-5a04-481c-90ae-d583207dc96f",
+        "workflowId": "JFiQr3dacGFg4clO",
+        "nodes": [
+          {
+            "id": "t1",
+            "name": "Schedule",
+            "type": "n8n-nodes-base.scheduleTrigger",
+            "typeVersion": 1.3,
+            "position": [
+              0,
+              0
+            ],
+            "parameters": {
+              "rule": {
+                "interval": [
+                  {
+                    "field": "cronExpression",
+                    "expression": "30 6 1 * *"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "n1",
+            "name": "Shape record",
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+              220,
+              0
+            ],
+            "parameters": {
+              "assignments": {
+                "assignments": [
+                  {
+                    "id": "x1",
+                    "name": "ok",
+                    "value": "yes",
+                    "type": "string"
+                  }
+                ]
+              },
+              "options": {}
+            }
+          }
+        ],
+        "connections": {
+          "Schedule": {
+            "main": [
+              [
+                {
+                  "node": "Shape record",
+                  "type": "main",
+                  "index": 0
+                }
+              ]
+            ]
+          }
+        },
+        "name": null,
+        "description": null,
+        "autosaved": false,
+        "createdAt": "2026-12-09T10:17:38.241Z",
+        "updatedAt": "2026-12-09T10:17:38.241Z"
+      }
+    },
+    {
+      "id": "PTlpJP6YpEOGIpz9",
+      "name": "Hourly support digest",
+      "active": true,
+      "activeVersionId": "f671dec6-4d24-4e5c-8c38-b252f64cce56",
+      "createdAt": "2026-12-09T10:17:38.177Z",
+      "updatedAt": "2026-12-09T10:17:38.177Z",
+      "isArchived": false,
+      "versionId": "f671dec6-4d24-4e5c-8c38-b252f64cce56",
+      "triggerCount": 1,
+      "nodes": [
+        {
+          "id": "t1",
+          "name": "Schedule",
+          "type": "n8n-nodes-base.scheduleTrigger",
+          "typeVersion": 1.3,
+          "position": [
+            0,
+            0
+          ],
+          "parameters": {
+            "rule": {
+              "interval": [
+                {
+                  "field": "hours",
+                  "hoursInterval": 1,
+                  "triggerAtMinute": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "n1",
+          "name": "Shape record",
+          "type": "n8n-nodes-base.set",
+          "typeVersion": 3.4,
+          "position": [
+            220,
+            0
+          ],
+          "parameters": {
+            "assignments": {
+              "assignments": [
+                {
+                  "id": "x1",
+                  "name": "ok",
+                  "value": "yes",
+                  "type": "string"
+                }
+              ]
+            },
+            "options": {}
+          }
+        }
+      ],
+      "connections": {
+        "Schedule": {
+          "main": [
+            [
+              {
+                "node": "Shape record",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        }
+      },
+      "settings": {
+        "executionOrder": "v1"
+      },
+      "tags": [],
+      "activeVersion": {
+        "versionId": "f671dec6-4d24-4e5c-8c38-b252f64cce56",
+        "workflowId": "PTlpJP6YpEOGIpz9",
+        "nodes": [
+          {
+            "id": "t1",
+            "name": "Schedule",
+            "type": "n8n-nodes-base.scheduleTrigger",
+            "typeVersion": 1.3,
+            "position": [
+              0,
+              0
+            ],
+            "parameters": {
+              "rule": {
+                "interval": [
+                  {
+                    "field": "hours",
+                    "hoursInterval": 1,
+                    "triggerAtMinute": 0
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "n1",
+            "name": "Shape record",
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+              220,
+              0
+            ],
+            "parameters": {
+              "assignments": {
+                "assignments": [
+                  {
+                    "id": "x1",
+                    "name": "ok",
+                    "value": "yes",
+                    "type": "string"
+                  }
+                ]
+              },
+              "options": {}
+            }
+          }
+        ],
+        "connections": {
+          "Schedule": {
+            "main": [
+              [
+                {
+                  "node": "Shape record",
+                  "type": "main",
+                  "index": 0
+                }
+              ]
+            ]
+          }
+        },
+        "name": null,
+        "description": null,
+        "autosaved": false,
+        "createdAt": "2026-12-09T10:17:38.178Z",
+        "updatedAt": "2026-12-09T10:17:38.178Z"
+      }
+    },
+    {
+      "id": "UZWeHMXDc4ePWo0u",
+      "name": "Abandoned cart emails",
+      "active": true,
+      "activeVersionId": "8a500da0-6cd7-4e61-ad11-324401ad1ee1",
+      "createdAt": "2026-12-09T10:17:38.112Z",
+      "updatedAt": "2026-12-09T10:17:38.112Z",
+      "isArchived": false,
+      "versionId": "8a500da0-6cd7-4e61-ad11-324401ad1ee1",
+      "triggerCount": 1,
+      "nodes": [
+        {
+          "id": "t1",
+          "name": "Schedule",
+          "type": "n8n-nodes-base.scheduleTrigger",
+          "typeVersion": 1.3,
+          "position": [
+            0,
+            0
+          ],
+          "parameters": {
+            "rule": {
+              "interval": [
+                {
+                  "field": "minutes",
+                  "minutesInterval": 1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "n1",
+          "name": "Fetch abandoned carts",
+          "type": "n8n-nodes-base.httpRequest",
+          "typeVersion": 4.2,
+          "position": [
+            220,
+            0
+          ],
+          "parameters": {
+            "url": "http://127.0.0.1:8378/upstream/carts",
+            "options": {}
+          }
+        },
+        {
+          "id": "n2",
+          "name": "One item per cart",
+          "type": "n8n-nodes-base.splitOut",
+          "typeVersion": 1,
+          "position": [
+            440,
+            0
+          ],
+          "parameters": {
+            "fieldToSplitOut": "carts",
+            "options": {}
+          }
+        }
+      ],
+      "connections": {
+        "Schedule": {
+          "main": [
+            [
+              {
+                "node": "Fetch abandoned carts",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Fetch abandoned carts": {
+          "main": [
+            [
+              {
+                "node": "One item per cart",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        }
+      },
+      "settings": {
+        "executionOrder": "v1"
+      },
+      "tags": [
+        {
+          "id": "0eLqVrifwaYhNskY",
+          "name": "gonequiet-output",
+          "createdAt": "2026-12-09T10:17:38.313Z",
+          "updatedAt": "2026-12-09T10:17:38.313Z"
+        }
+      ],
+      "activeVersion": {
+        "versionId": "8a500da0-6cd7-4e61-ad11-324401ad1ee1",
+        "workflowId": "UZWeHMXDc4ePWo0u",
+        "nodes": [
+          {
+            "id": "t1",
+            "name": "Schedule",
+            "type": "n8n-nodes-base.scheduleTrigger",
+            "typeVersion": 1.3,
+            "position": [
+              0,
+              0
+            ],
+            "parameters": {
+              "rule": {
+                "interval": [
+                  {
+                    "field": "minutes",
+                    "minutesInterval": 1
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "n1",
+            "name": "Fetch abandoned carts",
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.2,
+            "position": [
+              220,
+              0
+            ],
+            "parameters": {
+              "url": "http://127.0.0.1:8378/upstream/carts",
+              "options": {}
+            }
+          },
+          {
+            "id": "n2",
+            "name": "One item per cart",
+            "type": "n8n-nodes-base.splitOut",
+            "typeVersion": 1,
+            "position": [
+              440,
+              0
+            ],
+            "parameters": {
+              "fieldToSplitOut": "carts",
+              "options": {}
+            }
+          }
+        ],
+        "connections": {
+          "Schedule": {
+            "main": [
+              [
+                {
+                  "node": "Fetch abandoned carts",
+                  "type": "main",
+                  "index": 0
+                }
+              ]
+            ]
+          },
+          "Fetch abandoned carts": {
+            "main": [
+              [
+                {
+                  "node": "One item per cart",
+                  "type": "main",
+                  "index": 0
+                }
+              ]
+            ]
+          }
+        },
+        "name": null,
+        "description": null,
+        "autosaved": false,
+        "createdAt": "2026-12-09T10:17:38.112Z",
+        "updatedAt": "2026-12-09T10:17:38.112Z"
+      }
+    },
+    {
+      "id": "ghI5FE3cK6fluAmN",
+      "name": "Lead intake to CRM",
+      "active": true,
+      "activeVersionId": "3ea842eb-1d6d-4a33-8d3b-2bdb7fe1605c",
+      "createdAt": "2026-12-09T10:17:37.770Z",
+      "updatedAt": "2026-12-09T10:17:37.770Z",
+      "isArchived": false,
+      "versionId": "3ea842eb-1d6d-4a33-8d3b-2bdb7fe1605c",
+      "triggerCount": 1,
+      "nodes": [
+        {
+          "id": "t1",
+          "name": "Schedule",
+          "type": "n8n-nodes-base.scheduleTrigger",
+          "typeVersion": 1.3,
+          "position": [
+            0,
+            0
+          ],
+          "parameters": {
+            "rule": {
+              "interval": [
+                {
+                  "field": "minutes",
+                  "minutesInterval": 1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "n1",
+          "name": "Shape record",
+          "type": "n8n-nodes-base.set",
+          "typeVersion": 3.4,
+          "position": [
+            220,
+            0
+          ],
+          "parameters": {
+            "assignments": {
+              "assignments": [
+                {
+                  "id": "x1",
+                  "name": "ok",
+                  "value": "yes",
+                  "type": "string"
+                }
+              ]
+            },
+            "options": {}
+          }
+        }
+      ],
+      "connections": {
+        "Schedule": {
+          "main": [
+            [
+              {
+                "node": "Shape record",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        }
+      },
+      "settings": {
+        "executionOrder": "v1"
+      },
+      "tags": [],
+      "activeVersion": {
+        "versionId": "3ea842eb-1d6d-4a33-8d3b-2bdb7fe1605c",
+        "workflowId": "ghI5FE3cK6fluAmN",
+        "nodes": [
+          {
+            "id": "t1",
+            "name": "Schedule",
+            "type": "n8n-nodes-base.scheduleTrigger",
+            "typeVersion": 1.3,
+            "position": [
+              0,
+              0
+            ],
+            "parameters": {
+              "rule": {
+                "interval": [
+                  {
+                    "field": "minutes",
+                    "minutesInterval": 1
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "n1",
+            "name": "Shape record",
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+              220,
+              0
+            ],
+            "parameters": {
+              "assignments": {
+                "assignments": [
+                  {
+                    "id": "x1",
+                    "name": "ok",
+                    "value": "yes",
+                    "type": "string"
+                  }
+                ]
+              },
+              "options": {}
+            }
+          }
+        ],
+        "connections": {
+          "Schedule": {
+            "main": [
+              [
+                {
+                  "node": "Shape record",
+                  "type": "main",
+                  "index": 0
+                }
+              ]
+            ]
+          }
+        },
+        "name": null,
+        "description": null,
+        "autosaved": false,
+        "createdAt": "2026-12-09T10:17:37.772Z",
+        "updatedAt": "2026-12-09T10:17:37.772Z"
+      }
+    },
+    {
+      "id": "lGCQ0kzsoLUuZztW",
+      "name": "Refund to ledger",
+      "active": true,
+      "activeVersionId": "0c3e23ef-36b8-4829-a7b3-63f068cf8cad",
+      "createdAt": "2026-12-09T10:17:38.290Z",
+      "updatedAt": "2026-12-09T10:17:38.290Z",
+      "isArchived": false,
+      "versionId": "0c3e23ef-36b8-4829-a7b3-63f068cf8cad",
+      "triggerCount": 1,
+      "nodes": [
+        {
+          "id": "t1",
+          "name": "Webhook",
+          "webhookId": "a4f87127-3a6a-47f3-aa3b-5c8f5f98923d",
+          "type": "n8n-nodes-base.webhook",
+          "typeVersion": 2,
+          "position": [
+            0,
+            0
+          ],
+          "parameters": {
+            "httpMethod": "POST",
+            "path": "gq-refund",
+            "options": {}
+          }
+        },
+        {
+          "id": "n1",
+          "name": "Shape record",
+          "type": "n8n-nodes-base.set",
+          "typeVersion": 3.4,
+          "position": [
+            220,
+            0
+          ],
+          "parameters": {
+            "assignments": {
+              "assignments": [
+                {
+                  "id": "x1",
+                  "name": "ok",
+                  "value": "yes",
+                  "type": "string"
+                }
+              ]
+            },
+            "options": {}
+          }
+        }
+      ],
+      "connections": {
+        "Webhook": {
+          "main": [
+            [
+              {
+                "node": "Shape record",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        }
+      },
+      "settings": {
+        "executionOrder": "v1"
+      },
+      "tags": [],
+      "activeVersion": {
+        "versionId": "0c3e23ef-36b8-4829-a7b3-63f068cf8cad",
+        "workflowId": "lGCQ0kzsoLUuZztW",
+        "nodes": [
+          {
+            "id": "t1",
+            "name": "Webhook",
+            "webhookId": "a4f87127-3a6a-47f3-aa3b-5c8f5f98923d",
+            "type": "n8n-nodes-base.webhook",
+            "typeVersion": 2,
+            "position": [
+              0,
+              0
+            ],
+            "parameters": {
+              "httpMethod": "POST",
+              "path": "gq-refund",
+              "options": {}
+            }
+          },
+          {
+            "id": "n1",
+            "name": "Shape record",
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+              220,
+              0
+            ],
+            "parameters": {
+              "assignments": {
+                "assignments": [
+                  {
+                    "id": "x1",
+                    "name": "ok",
+                    "value": "yes",
+                    "type": "string"
+                  }
+                ]
+              },
+              "options": {}
+            }
+          }
+        ],
+        "connections": {
+          "Webhook": {
+            "main": [
+              [
+                {
+                  "node": "Shape record",
+                  "type": "main",
+                  "index": 0
+                }
+              ]
+            ]
+          }
+        },
+        "name": null,
+        "description": null,
+        "autosaved": false,
+        "createdAt": "2026-12-09T10:17:38.291Z",
+        "updatedAt": "2026-12-09T10:17:38.291Z"
+      }
+    },
+    {
+      "id": "pOc7t8B54koQJzaP",
+      "name": "Weekly revenue report",
+      "active": true,
+      "activeVersionId": "f40af3ce-8c79-46e3-bcdc-bbf90640b62b",
+      "createdAt": "2026-12-09T10:17:38.218Z",
+      "updatedAt": "2026-12-09T10:17:38.218Z",
+      "isArchived": false,
+      "versionId": "f40af3ce-8c79-46e3-bcdc-bbf90640b62b",
+      "triggerCount": 1,
+      "nodes": [
+        {
+          "id": "t1",
+          "name": "Schedule",
+          "type": "n8n-nodes-base.scheduleTrigger",
+          "typeVersion": 1.3,
+          "position": [
+            0,
+            0
+          ],
+          "parameters": {
+            "rule": {
+              "interval": [
+                {
+                  "field": "weeks",
+                  "weeksInterval": 1,
+                  "triggerAtDay": [
+                    1
+                  ],
+                  "triggerAtHour": 9,
+                  "triggerAtMinute": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "n1",
+          "name": "Shape record",
+          "type": "n8n-nodes-base.set",
+          "typeVersion": 3.4,
+          "position": [
+            220,
+            0
+          ],
+          "parameters": {
+            "assignments": {
+              "assignments": [
+                {
+                  "id": "x1",
+                  "name": "ok",
+                  "value": "yes",
+                  "type": "string"
+                }
+              ]
+            },
+            "options": {}
+          }
+        }
+      ],
+      "connections": {
+        "Schedule": {
+          "main": [
+            [
+              {
+                "node": "Shape record",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        }
+      },
+      "settings": {
+        "executionOrder": "v1"
+      },
+      "tags": [],
+      "activeVersion": {
+        "versionId": "f40af3ce-8c79-46e3-bcdc-bbf90640b62b",
+        "workflowId": "pOc7t8B54koQJzaP",
+        "nodes": [
+          {
+            "id": "t1",
+            "name": "Schedule",
+            "type": "n8n-nodes-base.scheduleTrigger",
+            "typeVersion": 1.3,
+            "position": [
+              0,
+              0
+            ],
+            "parameters": {
+              "rule": {
+                "interval": [
+                  {
+                    "field": "weeks",
+                    "weeksInterval": 1,
+                    "triggerAtDay": [
+                      1
+                    ],
+                    "triggerAtHour": 9,
+                    "triggerAtMinute": 0
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "n1",
+            "name": "Shape record",
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+              220,
+              0
+            ],
+            "parameters": {
+              "assignments": {
+                "assignments": [
+                  {
+                    "id": "x1",
+                    "name": "ok",
+                    "value": "yes",
+                    "type": "string"
+                  }
+                ]
+              },
+              "options": {}
+            }
+          }
+        ],
+        "connections": {
+          "Schedule": {
+            "main": [
+              [
+                {
+                  "node": "Shape record",
+                  "type": "main",
+                  "index": 0
+                }
+              ]
+            ]
+          }
+        },
+        "name": null,
+        "description": null,
+        "autosaved": false,
+        "createdAt": "2026-12-09T10:17:38.220Z",
+        "updatedAt": "2026-12-09T10:17:38.220Z"
+      }
+    },
+    {
+      "id": "qb8IkWBHmIO6domX",
+      "name": "Invoice reminders",
+      "active": true,
+      "activeVersionId": "5b9a82c8-3301-4839-9255-4e20a6360aa3",
+      "createdAt": "2026-12-09T10:17:38.087Z",
+      "updatedAt": "2026-12-09T10:17:38.087Z",
+      "isArchived": false,
+      "versionId": "5b9a82c8-3301-4839-9255-4e20a6360aa3",
+      "triggerCount": 1,
+      "nodes": [
+        {
+          "id": "t1",
+          "name": "Schedule",
+          "type": "n8n-nodes-base.scheduleTrigger",
+          "typeVersion": 1.3,
+          "position": [
+            0,
+            0
+          ],
+          "parameters": {
+            "rule": {
+              "interval": [
+                {
+                  "field": "minutes",
+                  "minutesInterval": 1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "n1",
+          "name": "Fetch unpaid invoices",
+          "type": "n8n-nodes-base.httpRequest",
+          "typeVersion": 4.2,
+          "position": [
+            220,
+            0
+          ],
+          "parameters": {
+            "url": "http://127.0.0.1:8378/upstream/invoices",
+            "options": {}
+          }
+        }
+      ],
+      "connections": {
+        "Schedule": {
+          "main": [
+            [
+              {
+                "node": "Fetch unpaid invoices",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        }
+      },
+      "settings": {
+        "executionOrder": "v1"
+      },
+      "tags": [],
+      "activeVersion": {
+        "versionId": "5b9a82c8-3301-4839-9255-4e20a6360aa3",
+        "workflowId": "qb8IkWBHmIO6domX",
+        "nodes": [
+          {
+            "id": "t1",
+            "name": "Schedule",
+            "type": "n8n-nodes-base.scheduleTrigger",
+            "typeVersion": 1.3,
+            "position": [
+              0,
+              0
+            ],
+            "parameters": {
+              "rule": {
+                "interval": [
+                  {
+                    "field": "minutes",
+                    "minutesInterval": 1
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "n1",
+            "name": "Fetch unpaid invoices",
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.2,
+            "position": [
+              220,
+              0
+            ],
+            "parameters": {
+              "url": "http://127.0.0.1:8378/upstream/invoices",
+              "options": {}
+            }
+          }
+        ],
+        "connections": {
+          "Schedule": {
+            "main": [
+              [
+                {
+                  "node": "Fetch unpaid invoices",
+                  "type": "main",
+                  "index": 0
+                }
+              ]
+            ]
+          }
+        },
+        "name": null,
+        "description": null,
+        "autosaved": false,
+        "createdAt": "2026-12-09T10:17:38.088Z",
+        "updatedAt": "2026-12-09T10:17:38.088Z"
+      }
+    },
+    {
+      "id": "sd3owWOcVCCxawC3",
+      "name": "Nightly database backup",
+      "active": true,
+      "activeVersionId": "907f1da7-9241-4793-8a6b-fd3cbfbc2a9e",
+      "createdAt": "2026-12-09T10:17:38.199Z",
+      "updatedAt": "2026-12-09T10:17:38.199Z",
+      "isArchived": false,
+      "versionId": "907f1da7-9241-4793-8a6b-fd3cbfbc2a9e",
+      "triggerCount": 1,
+      "nodes": [
+        {
+          "id": "t1",
+          "name": "Schedule",
+          "type": "n8n-nodes-base.scheduleTrigger",
+          "typeVersion": 1.3,
+          "position": [
+            0,
+            0
+          ],
+          "parameters": {
+            "rule": {
+              "interval": [
+                {
+                  "field": "days",
+                  "daysInterval": 1,
+                  "triggerAtHour": 2,
+                  "triggerAtMinute": 30
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "n1",
+          "name": "Shape record",
+          "type": "n8n-nodes-base.set",
+          "typeVersion": 3.4,
+          "position": [
+            220,
+            0
+          ],
+          "parameters": {
+            "assignments": {
+              "assignments": [
+                {
+                  "id": "x1",
+                  "name": "ok",
+                  "value": "yes",
+                  "type": "string"
+                }
+              ]
+            },
+            "options": {}
+          }
+        }
+      ],
+      "connections": {
+        "Schedule": {
+          "main": [
+            [
+              {
+                "node": "Shape record",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        }
+      },
+      "settings": {
+        "executionOrder": "v1"
+      },
+      "tags": [],
+      "activeVersion": {
+        "versionId": "907f1da7-9241-4793-8a6b-fd3cbfbc2a9e",
+        "workflowId": "sd3owWOcVCCxawC3",
+        "nodes": [
+          {
+            "id": "t1",
+            "name": "Schedule",
+            "type": "n8n-nodes-base.scheduleTrigger",
+            "typeVersion": 1.3,
+            "position": [
+              0,
+              0
+            ],
+            "parameters": {
+              "rule": {
+                "interval": [
+                  {
+                    "field": "days",
+                    "daysInterval": 1,
+                    "triggerAtHour": 2,
+                    "triggerAtMinute": 30
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "id": "n1",
+            "name": "Shape record",
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+              220,
+              0
+            ],
+            "parameters": {
+              "assignments": {
+                "assignments": [
+                  {
+                    "id": "x1",
+                    "name": "ok",
+                    "value": "yes",
+                    "type": "string"
+                  }
+                ]
+              },
+              "options": {}
+            }
+          }
+        ],
+        "connections": {
+          "Schedule": {
+            "main": [
+              [
+                {
+                  "node": "Shape record",
+                  "type": "main",
+                  "index": 0
+                }
+              ]
+            ]
+          }
+        },
+        "name": null,
+        "description": null,
+        "autosaved": false,
+        "createdAt": "2026-12-09T10:17:38.200Z",
+        "updatedAt": "2026-12-09T10:17:38.200Z"
+      }
+    },
+    {
+      "id": "sd7Ez8LXM86JoFKm",
+      "name": "Contact form to Slack",
+      "active": true,
+      "activeVersionId": "e498a621-4e52-4e13-af9b-a403c4141234",
+      "createdAt": "2026-12-09T10:17:38.268Z",
+      "updatedAt": "2026-12-09T10:17:38.268Z",
+      "isArchived": false,
+      "versionId": "e498a621-4e52-4e13-af9b-a403c4141234",
+      "triggerCount": 1,
+      "nodes": [
+        {
+          "id": "t1",
+          "name": "Webhook",
+          "webhookId": "8c71670e-b985-4499-a70c-9e63e92a0299",
+          "type": "n8n-nodes-base.webhook",
+          "typeVersion": 2,
+          "position": [
+            0,
+            0
+          ],
+          "parameters": {
+            "httpMethod": "POST",
+            "path": "gq-contact-form",
+            "options": {}
+          }
+        },
+        {
+          "id": "n1",
+          "name": "Shape record",
+          "type": "n8n-nodes-base.set",
+          "typeVersion": 3.4,
+          "position": [
+            220,
+            0
+          ],
+          "parameters": {
+            "assignments": {
+              "assignments": [
+                {
+                  "id": "x1",
+                  "name": "ok",
+                  "value": "yes",
+                  "type": "string"
+                }
+              ]
+            },
+            "options": {}
+          }
+        }
+      ],
+      "connections": {
+        "Webhook": {
+          "main": [
+            [
+              {
+                "node": "Shape record",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        }
+      },
+      "settings": {
+        "executionOrder": "v1"
+      },
+      "tags": [],
+      "activeVersion": {
+        "versionId": "e498a621-4e52-4e13-af9b-a403c4141234",
+        "workflowId": "sd7Ez8LXM86JoFKm",
+        "nodes": [
+          {
+            "id": "t1",
+            "name": "Webhook",
+            "webhookId": "8c71670e-b985-4499-a70c-9e63e92a0299",
+            "type": "n8n-nodes-base.webhook",
+            "typeVersion": 2,
+            "position": [
+              0,
+              0
+            ],
+            "parameters": {
+              "httpMethod": "POST",
+              "path": "gq-contact-form",
+              "options": {}
+            }
+          },
+          {
+            "id": "n1",
+            "name": "Shape record",
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+              220,
+              0
+            ],
+            "parameters": {
+              "assignments": {
+                "assignments": [
+                  {
+                    "id": "x1",
+                    "name": "ok",
+                    "value": "yes",
+                    "type": "string"
+                  }
+                ]
+              },
+              "options": {}
+            }
+          }
+        ],
+        "connections": {
+          "Webhook": {
+            "main": [
+              [
+                {
+                  "node": "Shape record",
+                  "type": "main",
+                  "index": 0
+                }
+              ]
+            ]
+          }
+        },
+        "name": null,
+        "description": null,
+        "autosaved": false,
+        "createdAt": "2026-12-09T10:17:38.268Z",
+        "updatedAt": "2026-12-09T10:17:38.268Z"
+      }
+    }
+  ],
+  "nextCursor": null
+}

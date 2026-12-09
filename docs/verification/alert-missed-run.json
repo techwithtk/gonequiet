@@ -1,0 +1,27 @@
+{
+  "source": "gonequiet",
+  "version": "0.1.0",
+  "id": "missed_run:ghI5FE3cK6fluAmN:1796811980299:alert",
+  "kind": "alert",
+  "title": "Missed run: Lead intake to CRM",
+  "message": "No run since 2026-12-09 11:23 CET. The run due at 2026-12-09 11:24 CET is 2 min overdue.",
+  "type": "missed_run",
+  "workflow": {
+    "id": "ghI5FE3cK6fluAmN",
+    "name": "Lead intake to CRM",
+    "url": "http://127.0.0.1:5699/workflow/ghI5FE3cK6fluAmN"
+  },
+  "instance": "127.0.0.1:5699",
+  "openedAt": "2026-12-09T10:26:20.299Z",
+  "at": "2026-12-09T10:26:20.299Z",
+  "details": {
+    "expectedAt": "2026-12-09T10:24:37.818Z",
+    "overdueSeconds": 102,
+    "lastRunAt": "2026-12-09T10:23:37.818Z",
+    "cadence": "every minute",
+    "confidence": "exact",
+    "timezone": "Europe/Berlin"
+  },
+  "statusPage": "http://127.0.0.1:8377",
+  "receivedAt": "2026-12-09T10:26:20.337Z"
+}

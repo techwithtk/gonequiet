@@ -1,0 +1,11 @@
+node_modules
+dist
+data
+docs
+test
+scripts
+.e2e
+.env
+.git
+*.tgz
+*.md

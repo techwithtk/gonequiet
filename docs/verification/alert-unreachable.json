@@ -1,0 +1,20 @@
+{
+  "source": "gonequiet",
+  "version": "0.1.0",
+  "id": "unreachable:instance:1796812421910:alert",
+  "kind": "alert",
+  "title": "n8n unreachable",
+  "message": "No usable answer from n8n since 2026-12-09 11:32 CET (6 checks in a row). Cannot reach n8n at http://127.0.0.1:5699/api/v1 (ECONNREFUSED). Workflow checks are paused until it answers.",
+  "type": "unreachable",
+  "workflow": null,
+  "instance": "127.0.0.1:5699",
+  "openedAt": "2026-12-09T10:33:41.910Z",
+  "at": "2026-12-09T10:33:41.910Z",
+  "details": {
+    "consecutiveFailures": 6,
+    "lastOkAt": "2026-12-09T10:32:41.852Z",
+    "error": "Cannot reach n8n at http://127.0.0.1:5699/api/v1 (ECONNREFUSED)"
+  },
+  "statusPage": "http://127.0.0.1:8377",
+  "receivedAt": "2026-12-09T10:33:41.912Z"
+}

@@ -1,0 +1,17 @@
+# 1. cp .env.example .env   and set N8N_URL and N8N_API_KEY
+# 2. docker compose up -d   then open http://localhost:8377
+services:
+  gonequiet:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "8377:8377"
+    volumes:
+      - gonequiet-data:/data
+    # Lets N8N_URL=http://host.docker.internal:5678 reach an n8n on the same Linux host.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  gonequiet-data:

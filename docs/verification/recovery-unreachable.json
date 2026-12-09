@@ -1,0 +1,22 @@
+{
+  "source": "gonequiet",
+  "version": "0.1.0",
+  "id": "unreachable:instance:1796812421910:recovery",
+  "kind": "recovery",
+  "title": "n8n is back",
+  "message": "127.0.0.1:5699 answered again after 20 s. Runs missed while it was down are not held against workflows.",
+  "durationSeconds": 20,
+  "type": "unreachable",
+  "workflow": null,
+  "instance": "127.0.0.1:5699",
+  "openedAt": "2026-12-09T10:33:41.910Z",
+  "at": "2026-12-09T10:34:01.917Z",
+  "details": {
+    "consecutiveFailures": 7,
+    "lastOkAt": "2026-12-09T10:32:41.852Z",
+    "error": "Cannot reach n8n at http://127.0.0.1:5699/api/v1 (ECONNREFUSED)",
+    "resolution": "recovered"
+  },
+  "statusPage": "http://127.0.0.1:8377",
+  "receivedAt": "2026-12-09T10:34:01.960Z"
+}

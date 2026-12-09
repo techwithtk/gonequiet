@@ -1,0 +1,26 @@
+{
+  "source": "gonequiet",
+  "version": "0.1.0",
+  "id": "empty_success:UZWeHMXDc4ePWo0u:1796812241360:alert",
+  "kind": "alert",
+  "title": "Empty results: Abandoned cart emails",
+  "message": "The last 2 successful runs returned 0 items. It normally returns about 3 (median of the 11 runs before).",
+  "type": "empty_success",
+  "workflow": {
+    "id": "UZWeHMXDc4ePWo0u",
+    "name": "Abandoned cart emails",
+    "url": "http://127.0.0.1:5699/workflow/UZWeHMXDc4ePWo0u"
+  },
+  "instance": "127.0.0.1:5699",
+  "openedAt": "2026-12-09T10:30:41.360Z",
+  "at": "2026-12-09T10:30:41.360Z",
+  "details": {
+    "emptyRuns": 2,
+    "baselineMedianItems": 3,
+    "baselineRuns": 11,
+    "since": "2026-12-09T10:29:38.170Z",
+    "lastExecutionId": 57
+  },
+  "statusPage": "http://127.0.0.1:8377",
+  "receivedAt": "2026-12-09T10:30:41.415Z"
+}

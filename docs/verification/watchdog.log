@@ -1,0 +1,20 @@
+2026-12-09T10:17:38.411Z gonequiet 0.1.0 watching http://127.0.0.1:5699 every 10 s (timezone Europe/Berlin)
+2026-12-09T10:17:38.411Z Alerts go to: webhook, slack, discord, telegram
+2026-12-09T10:17:38.416Z Status page: http://127.0.0.1:8377/
+2026-12-09T10:26:20.334Z ALERT Missed run: Lead intake to CRM | No run since 2026-12-09 11:23 CET. The run due at 2026-12-09 11:24 CET is 2 min overdue.
+2026-12-09T10:27:40.617Z WARN n8n check failed (1 in a row): Cannot reach n8n at http://127.0.0.1:5699/api/v1 (ECONNREFUSED)
+2026-12-09T10:28:50.963Z RECOVERY Recovered: Lead intake to CRM | Ran again at 2026-12-09 11:28 CET. The alert was open for 3 min.
+2026-12-09T10:30:41.414Z ALERT Empty results: Abandoned cart emails | The last 2 successful runs returned 0 items. It normally returns about 3 (median of the 11 runs before).
+2026-12-09T10:31:41.650Z ALERT Failing: Invoice reminders | 3 runs in a row have failed since 2026-12-09 11:29 CET.
+2026-12-09T10:32:41.896Z RECOVERY Recovered: Abandoned cart emails | The latest successful run returned 3 items again. The alert was open for 2 min.
+2026-12-09T10:32:41.896Z RECOVERY Recovered: Invoice reminders | The latest run succeeded. The alert was open for 60 s.
+2026-12-09T10:32:51.903Z WARN n8n check failed (1 in a row): Cannot reach n8n at http://127.0.0.1:5699/api/v1 (ECONNREFUSED)
+2026-12-09T10:33:01.904Z WARN n8n check failed (2 in a row): Cannot reach n8n at http://127.0.0.1:5699/api/v1 (ECONNREFUSED)
+2026-12-09T10:33:11.906Z WARN n8n check failed (3 in a row): Cannot reach n8n at http://127.0.0.1:5699/api/v1 (ECONNREFUSED)
+2026-12-09T10:33:21.909Z WARN n8n check failed (4 in a row): Cannot reach n8n at http://127.0.0.1:5699/api/v1 (ECONNREFUSED)
+2026-12-09T10:33:31.910Z WARN n8n check failed (5 in a row): Cannot reach n8n at http://127.0.0.1:5699/api/v1 (ECONNREFUSED)
+2026-12-09T10:33:41.911Z WARN n8n check failed (6 in a row): Cannot reach n8n at http://127.0.0.1:5699/api/v1 (ECONNREFUSED)
+2026-12-09T10:33:41.911Z ALERT n8n unreachable | No usable answer from n8n since 2026-12-09 11:32 CET (6 checks in a row). Cannot reach n8n at http://127.0.0.1:5699/api/v1 (ECONNREFUSED). Workflow checks are paused until it answers.
+2026-12-09T10:33:51.916Z WARN n8n check failed (7 in a row): Cannot reach n8n at http://127.0.0.1:5699/api/v1 (ECONNREFUSED)
+2026-12-09T10:34:01.958Z RECOVERY n8n is back | 127.0.0.1:5699 answered again after 20 s. Runs missed while it was down are not held against workflows.
+2026-12-09T10:37:23.551Z Stopped.

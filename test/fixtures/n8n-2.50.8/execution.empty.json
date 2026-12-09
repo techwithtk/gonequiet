@@ -1,0 +1,229 @@
+{
+  "id": "60",
+  "finished": true,
+  "mode": "trigger",
+  "retryOf": null,
+  "retrySuccessId": null,
+  "status": "success",
+  "createdAt": "2026-12-09T10:31:38.149Z",
+  "startedAt": "2026-12-09T10:31:38.152Z",
+  "stoppedAt": "2026-12-09T10:31:38.158Z",
+  "deletedAt": null,
+  "workflowId": "UZWeHMXDc4ePWo0u",
+  "waitTill": null,
+  "storedAt": "db",
+  "tracingContext": null,
+  "deduplicationKey": "3:2026-12-09T10:31:38.139Z",
+  "jsonSizeBytes": 2866,
+  "binaryDataSizeBytes": 0,
+  "workflowVersionId": "8a500da0-6cd7-4e61-ad11-324401ad1ee1",
+  "usedPrivateCredentials": false,
+  "data": {
+    "version": 1,
+    "startData": {},
+    "resultData": {
+      "runData": {
+        "Schedule": [
+          {
+            "startTime": 1796812298154,
+            "executionIndex": 0,
+            "source": [],
+            "hints": [],
+            "executionTime": 1,
+            "executionStatus": "success",
+            "data": {
+              "main": [
+                [
+                  {
+                    "json": {
+                      "timestamp": "2026-12-09T11:31:38.139+01:00",
+                      "Readable date": "December 9th 2026, 11:31:38 am",
+                      "Readable time": "11:31:38 am",
+                      "Day of week": "Wednesday",
+                      "Year": "2026",
+                      "Month": "December",
+                      "Day of month": "09",
+                      "Hour": "11",
+                      "Minute": "31",
+                      "Second": "38",
+                      "Timezone": "Europe/Berlin (UTC+01:00)"
+                    },
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        "Fetch abandoned carts": [
+          {
+            "startTime": 1796812298155,
+            "executionIndex": 1,
+            "source": [
+              {
+                "previousNode": "Schedule",
+                "previousNodeOutput": 0,
+                "previousNodeRun": 0
+              }
+            ],
+            "hints": [],
+            "executionTime": 2,
+            "executionStatus": "success",
+            "data": {
+              "main": [
+                [
+                  {
+                    "json": {
+                      "carts": []
+                    },
+                    "pairedItem": {
+                      "item": 0
+                    }
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        "One item per cart": [
+          {
+            "startTime": 1796812298157,
+            "executionIndex": 2,
+            "source": [
+              {
+                "previousNode": "Fetch abandoned carts",
+                "previousNodeOutput": 0,
+                "previousNodeRun": 0
+              }
+            ],
+            "hints": [],
+            "executionTime": 0,
+            "executionStatus": "success",
+            "data": {
+              "main": [
+                []
+              ]
+            }
+          }
+        ]
+      },
+      "lastNodeExecuted": "One item per cart"
+    },
+    "executionData": {
+      "contextData": {},
+      "nodeExecutionStack": [],
+      "metadata": {},
+      "waitingExecution": {},
+      "waitingExecutionSource": {},
+      "runtimeData": {
+        "version": 1,
+        "establishedAt": 1796812298148,
+        "source": "trigger",
+        "triggerNode": {
+          "name": "Schedule",
+          "type": "n8n-nodes-base.scheduleTrigger"
+        },
+        "redaction": {
+          "version": 2,
+          "production": false,
+          "manual": false
+        }
+      }
+    },
+    "binaryDataAccess": []
+  },
+  "customData": {},
+  "workflowData": {
+    "id": "UZWeHMXDc4ePWo0u",
+    "name": "Abandoned cart emails",
+    "nodes": [
+      {
+        "id": "t1",
+        "name": "Schedule",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.3,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "notice": "",
+          "rule": {
+            "interval": [
+              {
+                "field": "minutes",
+                "minutesInterval": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "n1",
+        "name": "Fetch abandoned carts",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          220,
+          0
+        ],
+        "parameters": {
+          "curlImport": "",
+          "method": "GET",
+          "url": "http://127.0.0.1:8378/upstream/carts",
+          "authentication": "none",
+          "provideSslCertificates": false,
+          "sendQuery": false,
+          "sendHeaders": false,
+          "sendBody": false,
+          "options": {},
+          "infoMessage": ""
+        }
+      },
+      {
+        "id": "n2",
+        "name": "One item per cart",
+        "type": "n8n-nodes-base.splitOut",
+        "typeVersion": 1,
+        "position": [
+          440,
+          0
+        ],
+        "parameters": {
+          "fieldToSplitOut": "carts",
+          "include": "noOtherFields",
+          "options": {}
+        }
+      }
+    ],
+    "connections": {
+      "Schedule": {
+        "main": [
+          [
+            {
+              "node": "Fetch abandoned carts",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Fetch abandoned carts": {
+        "main": [
+          [
+            {
+              "node": "One item per cart",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1"
+    }
+  }
+}

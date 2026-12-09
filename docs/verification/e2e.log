@@ -1,0 +1,44 @@
+[+00:00] mode full; n8n http://127.0.0.1:5699; watchdog http://127.0.0.1:8377; receiver http://127.0.0.1:8378
+[+00:03] n8n ready 3 s after start
+[+00:03] removed 0 old workflow(s)
+[+00:04] created and activated 11 workflows
+[+00:00] watchdog started with the read-only key
+[+05:30] PASS  no alert during the first 5.5 minutes  (0 event(s))
+[+05:31] screenshot 01-all-green
+[+05:56] broke "Lead intake to CRM": removed 1 scheduler row (workflow still reports active)
+[+05:56] PASS  broken workflow still reports active in the n8n API
+[+08:42] received alert: Missed run: Lead intake to CRM
+[+08:43] PASS  missed-run alert received  (166 s)
+[+08:56] screenshot 02-gone-quiet
+[+10:04] n8n restarted, ready 4 s after start
+[+11:13] received recovery: Recovered: Lead intake to CRM
+[+11:13] PASS  recovery notice received after the fix  (73 s)
+[+11:13] PASS  short restart did not raise an "unreachable" alert
+[+11:15] screenshot 03-recovered
+[+11:15] upstream: invoices API now returns 500, carts API now returns an empty list
+[+13:03] received alert: Empty results: Abandoned cart emails
+[+13:04] PASS  empty-success alert received  (108 s)
+[+14:03] received alert: Failing: Invoice reminders
+[+14:04] PASS  error-streak alert received  (168 s)
+[+14:14] screenshot 04-mixed
+[+14:14] fixtures: with-items: execution 50, 3 item(s)
+[+14:14] fixtures: empty: execution 60, 0 item(s)
+[+14:14] fixtures: failed: execution 59, 0 item(s)
+[+14:14] fixtures: saved to .e2e/out/fixtures: 11 workflows, 63 executions
+[+14:14] upstream: both APIs healthy again
+[+15:04] received recovery: Recovered: Abandoned cart emails
+[+15:04] received recovery: Recovered: Invoice reminders
+[+15:04] PASS  error-streak recovery received  (50 s)
+[+15:04] PASS  empty-success recovery received  (50 s)
+[+15:04] n8n stopped
+[+16:04] received alert: n8n unreachable
+[+16:04] PASS  unreachable alert received  (60 s)
+[+16:12] screenshot 05-unreachable
+[+16:17] n8n started again, ready 5 s after start
+[+16:24] received recovery: n8n is back
+[+16:24] PASS  "n8n is back" notice received  (12 s)
+[+19:44] PASS  no further alerts in the 200 s after the outage (no alert storm)  (0 extra)
+[+19:45] screenshot 06-final
+[+19:45] PASS  each alert and each recovery was sent exactly once  ({"alert missed_run Lead intake to CRM":1,"recovery missed_run Lead intake to CRM":1,"alert empty_success Abandoned cart emails":1,"alert error_streak Invoice reminders":1,"recovery empty_success Abandoned cart emails":1,"recovery error_streak Invoice reminders":1,"alert unreachable":1,"recovery unreachable":1})
+[+19:45] PASS  webhook, Slack, Discord and Telegram mocks each got every message  ({"webhook":8,"slack":8,"discord":8,"telegram":8})
+[+19:45] done: 14 passed, 0 failed
