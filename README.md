@@ -1,92 +1,128 @@
+<div align="center">
+
+<img src="docs/icon.svg" width="128" alt="gonequiet icon">
+
 # gonequiet
 
-**n8n tells you when a workflow fails. It does not tell you when a workflow stops running. gonequiet does.**
+**Know when an n8n workflow stops running.**
 
-![The gonequiet status page: one workflow has gone quiet, the others are on time](docs/status-page.png)
+A watchdog for self-hosted n8n that runs next to it, not inside it.<br>
+It reads your executions with a read-only API key and alerts you when a workflow<br>
+misses its schedule, keeps failing, or quietly returns nothing.
+
+[![npm](https://img.shields.io/npm/v/gonequiet?color=3ecf8e&label=npm)](https://www.npmjs.com/package/gonequiet)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Node](https://img.shields.io/badge/node-%E2%89%A5%2020.12-339933?logo=node.js&logoColor=white)](#quick-start)
+[![Docker](https://img.shields.io/badge/docker-compose%20up-2496ED?logo=docker&logoColor=white)](#docker)
+[![n8n access](https://img.shields.io/badge/n8n%20access-read--only-555)](#privacy-and-security)
+[![Tested on](https://img.shields.io/badge/tested%20on-n8n%202.50.8-ea4b71)](VERIFICATION.md)
+
+[Quick start](#quick-start) · [Features](#features) · [How it works](#how-it-works) · [Alerts](#alerts) · [Configuration](#configuration) · [Limits](#limits) · [FAQ](#faq)
+
+<br>
+
+<img src="docs/green-to-red.gif" width="780" alt="The status page: a scheduled workflow goes from on time to gone quiet, and the missed-run alert arrives">
+
+</div>
+
+---
+
+n8n's error workflow fires when a run **fails**. Nothing fires when a run **never starts**: the workflow still says active, and there is no execution and no error. gonequiet watches for exactly that, plus the failures and empty results around it.
+
+## Quick start
+
+**Try it with no n8n at all.** The real watchdog runs against a simulated n8n, and the first alert shows up after about 90 seconds:
 
 ```bash
 npx gonequiet --demo
 ```
 
-That runs the real watchdog against a simulated n8n, with no setup, and serves a status page at http://localhost:8377. To point it at your own n8n:
+Open http://localhost:8377.
+
+**Point it at your own n8n:**
+
+1. In n8n, open **Settings → n8n API → Create an API key** and give it these four scopes: `workflow:list` `workflow:read` `execution:list` `execution:read`
+2. Run:
 
 ```bash
-N8N_URL=http://localhost:5678 N8N_API_KEY=your-key npx gonequiet
+N8N_URL=https://n8n.example.com N8N_API_KEY=your-key GQ_TIMEZONE=Europe/Berlin npx gonequiet
 ```
 
-It runs outside n8n, reads through the public API with a read-only key, and you add nothing to your workflows.
+Set `GQ_TIMEZONE` to your n8n's `GENERIC_TIMEZONE`. A `.env` file in the current folder is read too ([`.env.example`](.env.example)).
 
-*Version 0.1, tested end to end against n8n 2.50.8 only. An unofficial community project, not affiliated with or endorsed by n8n.*
-
-## What it catches
-
-![A workflow going from on time to gone quiet, and the alert arriving](docs/green-to-red.gif)
-
-| Alert | When it fires |
-|---|---|
-| **Missed run** | A workflow that should have run did not. The schedule is read from the Schedule Trigger; for webhooks and other triggers the rhythm is learned from history. |
-| **Error streak** | Several runs in a row failed (3 by default). |
-| **Empty success** | Runs keep succeeding but return 0 items when they normally return some. Off unless you switch it on for a workflow. |
-| **n8n not answering** | The n8n API itself stopped responding. |
-
-Each alert is sent once. When the problem ends you get one recovery notice. If more than five things change in one check, they go out as one combined message.
-
-## How it decides what "should have run" means
-
-- **Schedule Trigger workflows:** the expected time comes from the trigger definition, so it is exact. With the default settings a missed run is reported 4 to 5 minutes after it was due: up to 1 minute of built-in tolerance, because n8n starts each schedule at its own second within the minute, then one check interval and a 2-minute grace period. The check interval and the grace period are settings.
-- **Everything else (webhooks, app triggers, polling):** the usual gap between runs is learned from execution history and shown with a confidence level. The limit is built from the longest quiet spell already in the history, so nights and weekends that have happened before do not alert.
-- **Not enough history:** the workflow is shown as "learning" and never alerts.
-
-The status page shows, for every active workflow: its state, a tape of recent runs, the last run and the next expected one.
-
-## Run it
-
-You need Node.js 20.12 or newer, or Docker.
-
-### 1. Create a read-only API key in n8n
-
-Settings, n8n API, Create an API key. These four scopes are enough:
-
-`workflow:list` `workflow:read` `execution:list` `execution:read`
-
-### 2a. With npx
-
-```bash
-N8N_URL=http://localhost:5678 N8N_API_KEY=your-key GQ_TIMEZONE=Europe/Berlin npx gonequiet
-```
-
-A `.env` file in the current folder is read automatically, so you can put the settings there instead.
-
-### 2b. With Docker
+### Docker
 
 ```bash
 git clone https://github.com/techwithtk/gonequiet && cd gonequiet
-cp .env.example .env    # set N8N_URL and N8N_API_KEY
+cp .env.example .env        # set N8N_URL and N8N_API_KEY
 docker compose up -d
 ```
 
-If n8n runs on the same machine, use `N8N_URL=http://host.docker.internal:5678` in `.env`.
+If n8n runs on the same machine, use `N8N_URL=http://host.docker.internal:5678`.
 
-### 3. Open the status page
+## Features
 
-http://localhost:8377
+<p align="center">
+  <img src="docs/status-page.png" width="420" alt="Status page, light theme: one workflow has gone quiet, the others are on time">
+  <img src="docs/status-page-mixed-dark.png" width="420" alt="Status page, dark theme: empty results, failing, and quieter than usual">
+</p>
 
-Set `GQ_TIMEZONE` to the timezone your n8n uses (its `GENERIC_TIMEZONE`). The n8n API does not expose it. If it is wrong and a workflow has at least three runs on record, the page says that recent runs do not line up with the schedule and falls back to the learned rhythm. A workflow with fewer runs can raise a false missed-run alert, so set it.
+### ⏰ Missed runs, from the schedule itself
+For Schedule Trigger workflows the next run time is read from the trigger, so "should have run by now" is exact: cron expressions, intervals, and daily, weekly and monthly rules.
+
+### 🧠 A learned rhythm for everything else
+Webhooks, app triggers and polling have no schedule, so their usual gap is learned from execution history and shown with a confidence level. Quiet nights and weekends that already happened do not alert. Until there is enough history, the workflow shows as "learning" and never alerts.
+
+### 🔁 Error streaks
+Several failed runs in a row (3 by default) raise one alert, not one per failure.
+
+### 🫙 Empty successes
+Runs that succeed but return 0 items when they normally return some. Opt-in per workflow, by tag or by name.
+
+### 📡 n8n itself down
+If the n8n API stops answering, you get one "n8n is not answering" alert, and the missed runs during the outage are not held against your workflows.
+
+### 🔕 One alert, one recovery
+Each problem is sent once and closed once. A restart of gonequiet does not repeat an open alert. More than five changes in one check go out as one combined message.
+
+### 📊 One status page
+Every active workflow with its state, a tape of recent runs, the last run and the next expected one. Light and dark themes, a JSON twin at `/api/status`, and `/healthz` for an uptime checker.
+
+## How it works
+
+```text
+                     GET /api/v1/workflows?active=true
+  ┌────────────────┐ GET /api/v1/executions             ┌──────────────────┐
+  │   gonequiet    │ ─────────────────────────────────▶ │    your n8n      │
+  │  (outside n8n) │ ◀───────────────────────────────── │  read-only key   │
+  └───────┬────────┘     workflows, triggers, runs      └──────────────────┘
+          │  every 60 s: compare "should have run" with "did run"
+          ├──▶ status page   http://localhost:8377
+          └──▶ alerts        Slack · Discord · Telegram · any webhook
+```
+
+1. Every check, it lists your active workflows and reads each one's trigger.
+2. It works out when each workflow should run next: from the schedule when there is one, from the learned rhythm when there is not.
+3. It reads the latest executions and compares. A run that is overdue past the grace period opens a **missed run** incident.
+4. Each incident is keyed by type and workflow, so it is sent once. When the workflow runs again, one recovery notice closes it.
+
+With the default settings a missed scheduled run is reported 4 to 5 minutes after it was due: up to 1 minute of tolerance for n8n's start-up jitter, one 60 s check interval, and a 2-minute grace period.
 
 ## Alerts
 
-Set any of these; none is required.
+Set any of these. None is required; without one, alerts appear on the status page and in the log.
 
 | Setting | Where alerts go |
 |---|---|
-| `GQ_WEBHOOK_URL` | A JSON `POST` to any URL (example below) |
+| `GQ_WEBHOOK_URL` | A JSON `POST` to any URL |
 | `GQ_SLACK_WEBHOOK_URL` | A Slack incoming webhook |
 | `GQ_DISCORD_WEBHOOK_URL` | A Discord webhook |
 | `GQ_TELEGRAM_BOT_TOKEN` + `GQ_TELEGRAM_CHAT_ID` | A Telegram chat |
 
 Check a channel with `npx gonequiet --test-alert`.
 
-A webhook alert, as captured in the end-to-end test:
+<details>
+<summary><b>Webhook payload</b>, as captured in the end-to-end test</summary>
 
 ```json
 {
@@ -119,9 +155,14 @@ A webhook alert, as captured in the end-to-end test:
 
 The recovery notice has `"kind": "recovery"`, the same `type` and `workflow`, and a `durationSeconds`.
 
-## Settings
+</details>
 
-Everything is an environment variable. Only the first two are required. `.env.example` has the same list with comments.
+## Configuration
+
+Everything is an environment variable. Only `N8N_URL` and `N8N_API_KEY` are required.
+
+<details>
+<summary><b>All settings</b></summary>
 
 | Variable | Default | What it does |
 |---|---|---|
@@ -148,41 +189,86 @@ Everything is an environment variable. Only the first two are required. `.env.ex
 | `GQ_BACKFILL` | `100` | Executions read per workflow on first sight (max 250) |
 | `GQ_DIGEST_OVER` | `5` | More alerts than this in one check go out as one message |
 
+</details>
+
 Other commands: `gonequiet --once` checks once, prints one line per workflow and exits with 1 if anything needs attention. `gonequiet --help` lists the options.
 
-The page has a JSON twin at `/api/status` and a `/healthz` endpoint that reports whether the watchdog's own loop is alive. Point an uptime checker at `/healthz` so something watches the watchdog.
+## Privacy and security
 
-## What it does not do
+- **Read-only.** The four scopes above are all it needs. It never writes to n8n.
+- **No telemetry.** It talks to your n8n and to the alert channels you configure. Nothing else. The status page loads no outside fonts or scripts.
+- **The page listens on all interfaces by default.** Set `GQ_HOST=127.0.0.1` to keep it local, or `GQ_BASIC_AUTH=user:password` to put it behind a login.
+- **State is one JSON file** (`./data/state.json`, or the `/data` volume in Docker).
 
-- It does not fix or restart anything. It never writes to n8n.
-- It cannot verify workflows that are set to not save successful executions. They are shown as "cannot be verified"; failed runs are still watched.
-- Legacy Cron and Interval nodes and polling triggers are not parsed. Their rhythm is learned from history instead.
+## Limits
+
+- It does not fix or restart anything.
+- Workflows set to not save successful executions cannot be verified. They show as "cannot be verified"; their failures are still watched.
+- Legacy Cron and Interval nodes and polling triggers are not parsed. Their rhythm is learned instead.
 - A learned rhythm can raise a false alarm the first time a workflow is quiet for longer than it has ever been.
 - Started right after n8n itself was down, it reports the runs n8n skipped during that time as missed. They are true, and they close when the workflows run again.
-- One n8n instance per process. No user accounts, no history charts.
-- It was tested end to end on n8n 2.50.8 only.
+- One n8n instance per process.
+- Tested end to end on n8n 2.50.8, single instance, SQLite. Queue mode, Postgres and other versions are untested.
 
-## How it was built and tested
+## Tested
 
-gonequiet was written with an AI coding assistant (Claude Code). So that you do not have to take that on trust, [`VERIFICATION.md`](VERIFICATION.md) has the real output: the unit tests, and an end-to-end run against a throwaway n8n in which a scheduled workflow was broken, the alert was captured, the workflow was repaired and the recovery was captured. It also lists what was not verified.
+147 unit tests with a fake clock and recorded n8n responses, and an end-to-end run against a real n8n 2.50.8 in which a scheduled workflow was broken, the alert was captured, the workflow was fixed and the recovery was captured: 14 of 14 checks passed. [`VERIFICATION.md`](VERIFICATION.md) has the raw output, the captured payloads and the list of what was **not** verified.
+
+## FAQ
+
+<details>
+<summary><b>Why not add a heartbeat node to every workflow?</b></summary>
+
+That works, and it is the usual advice. It has to be added to every workflow, and it cannot warn you about a workflow nobody remembered to instrument. gonequiet reads the execution list, so every active workflow is covered from the first check.
+
+</details>
+
+<details>
+<summary><b>Does it change anything in my n8n?</b></summary>
+
+No. It only makes `GET` requests with a key that has read scopes. You add nothing to your workflows.
+
+</details>
+
+<details>
+<summary><b>Will it alert at night when nothing is supposed to run?</b></summary>
+
+Not for scheduled workflows: their next run time comes from the schedule. For learned rhythms, the limit is built from the longest quiet spell already in the history, so a night or weekend that has happened before does not alert.
+
+</details>
+
+<details>
+<summary><b>Does it work with n8n Cloud?</b></summary>
+
+Untested. It needs the n8n public API and an API key. Only self-hosted n8n 2.50.8 was tested.
+
+</details>
+
+<details>
+<summary><b>Is this an official n8n project?</b></summary>
+
+No. It is an unofficial community project, not affiliated with or endorsed by n8n.
+
+</details>
+
+<details>
+<summary><b>Was it built with AI?</b></summary>
+
+Yes, with Claude Code. That is why [`VERIFICATION.md`](VERIFICATION.md) exists: it shows what was tested against a real n8n and what was not.
+
+</details>
+
+## Contributing
+
+A false alarm or a missed problem is the most useful report. [Open an issue](https://github.com/techwithtk/gonequiet/issues) with the workflow's trigger type and what the status page showed for it.
 
 ```bash
 npm install
 npm test
 ```
 
-## Why this exists
+The end-to-end script, `scripts/e2e.mjs`, deletes every workflow on the n8n it is pointed at. It only runs against a local throwaway instance with `E2E_THROWAWAY=yes`; its header lists what it needs.
 
-n8n's error workflow fires when a run fails. Nothing fires when a run never starts: the workflow still says active, there is no execution and no error. The question keeps coming up on the n8n forum, for example in [How do you catch a workflow that stops triggering entirely (no error, just no executions)?](https://community.n8n.io/t/how-do-you-catch-a-workflow-that-stops-triggering-entirely-no-error-just-no-executions/316953) and [Schedule Trigger silently stops firing after several days](https://community.n8n.io/t/schedule-trigger-silently-stops-firing-after-several-days-kubernetes-queue-mode/303072).
+## License
 
-## Why not a heartbeat node in each workflow?
-
-That works, and it is the usual advice. It has to be added to every workflow, and it cannot warn you about a workflow nobody remembered to instrument. gonequiet reads the execution list, so every active workflow is covered from the first check.
-
-## False alarms and missed problems
-
-This is a first version. If it alerts when nothing was wrong, or stays quiet when something was, please [open an issue](https://github.com/techwithtk/gonequiet/issues) with the workflow's trigger type and what the status page showed for it.
-
-## Licence
-
-MIT. See [`LICENSE`](LICENSE).
+[MIT](LICENSE)
