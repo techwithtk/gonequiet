@@ -7,7 +7,7 @@ import { after, test } from 'node:test';
 import { ConfigError, loadConfig, matchesList } from '../src/config.js';
 import { humanDuration, stamp } from '../src/format.js';
 import { renderPage } from '../src/page.js';
-import { createStatusServer } from '../src/server.js';
+import { createStatusServer, listen } from '../src/server.js';
 import { emptyState, JsonFileStore } from '../src/store.js';
 import { Watchdog, type Snapshot } from '../src/watchdog.js';
 import { MemoryStore } from '../src/store.js';
@@ -111,6 +111,21 @@ test('server: page, JSON twin, health check; read-only methods', async () => {
   assert.equal((await fetch(`${base}/healthz`)).status, 200);
   assert.equal((await fetch(`${base}/`, { method: 'POST' })).status, 405);
   assert.equal((await fetch(`${base}/nope`)).status, 404);
+});
+
+test('server: a port that is already taken gives a clear message, not a stack trace', async () => {
+  const s = await snapshotWith(() => {});
+  const first = createStatusServer({ basicAuth: null, pollSeconds: 60 }, () => s);
+  await listen(first, 0, '127.0.0.1');
+  after(() => first.close());
+  const port = (first.address() as AddressInfo).port;
+
+  const second = createStatusServer({ basicAuth: null, pollSeconds: 60 }, () => s);
+  await assert.rejects(listen(second, port, '127.0.0.1'), (err: unknown) => {
+    assert.ok(err instanceof ConfigError);
+    assert.equal(err.message, `port ${port} is already in use, most likely by another gonequiet. Stop that one, or set GQ_PORT to a free port.`);
+    return true;
+  });
 });
 
 test('server: health check fails when the poll loop is stale', async () => {

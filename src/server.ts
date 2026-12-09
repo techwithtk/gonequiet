@@ -1,6 +1,6 @@
 import { createServer, type Server } from 'node:http';
 import { timingSafeEqual } from 'node:crypto';
-import type { Config } from './config.js';
+import { ConfigError, type Config } from './config.js';
 import { renderPage } from './page.js';
 import type { Snapshot } from './watchdog.js';
 
@@ -54,5 +54,19 @@ export function createStatusServer(cfg: Pick<Config, 'basicAuth' | 'pollSeconds'
     }
 
     res.writeHead(404, { 'content-type': 'text/plain' }).end('Not found');
+  });
+}
+
+/** Starts listening. A port that is already taken becomes a ConfigError that says what to do, instead of a stack trace. */
+export function listen(server: Server, port: number, host: string): Promise<void> {
+  return new Promise((resolve, reject) => {
+    server.once('error', (err: NodeJS.ErrnoException) => {
+      reject(
+        err.code === 'EADDRINUSE'
+          ? new ConfigError(`port ${port} is already in use, most likely by another gonequiet. Stop that one, or set GQ_PORT to a free port.`)
+          : err,
+      );
+    });
+    server.listen(port, host, resolve);
   });
 }

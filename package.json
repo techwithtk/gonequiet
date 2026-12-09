@@ -4,6 +4,14 @@
   "description": "Watchdog for self-hosted n8n that runs outside n8n: alerts when a workflow stops firing, fails in a row, or keeps succeeding with zero items. Unofficial community project.",
   "license": "MIT",
   "author": "Taufique Khan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/techwithtk/gonequiet.git"
+  },
+  "homepage": "https://github.com/techwithtk/gonequiet#readme",
+  "bugs": {
+    "url": "https://github.com/techwithtk/gonequiet/issues"
+  },
   "type": "module",
   "bin": {
     "gonequiet": "dist/src/cli.js"

@@ -5,7 +5,7 @@ import { DEMO_NOTICE, DEMO_URL, DemoN8n } from './demo.js';
 import { humanDuration } from './format.js';
 import { N8nClient } from './n8nClient.js';
 import { channelsFromConfig, VERSION } from './notify.js';
-import { createStatusServer } from './server.js';
+import { createStatusServer, listen } from './server.js';
 import { JsonFileStore, MemoryStore } from './store.js';
 import type { AlertEvent, Logger } from './types.js';
 import { Watchdog } from './watchdog.js';
@@ -137,10 +137,7 @@ async function main(): Promise<number> {
   }
 
   const server = createStatusServer(cfg, () => dog.snapshot());
-  await new Promise<void>((resolve, reject) => {
-    server.once('error', reject);
-    server.listen(cfg.port, cfg.host, resolve);
-  });
+  await listen(server, cfg.port, cfg.host);
   log.info(`Status page: http://${cfg.host === '0.0.0.0' ? 'localhost' : cfg.host}:${cfg.port}/`);
 
   let stopping = false;

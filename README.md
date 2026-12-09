@@ -1,6 +1,3 @@
-> **Draft README.** Written as a starting point; rewrite it in your own voice before publishing.
-> Until the package is on npm, `npx gonequiet` does not exist. From this folder the same thing is `npm install && npm run build && node dist/src/cli.js --demo`.
-
 # gonequiet
 
 **n8n tells you when a workflow fails. It does not tell you when a workflow stops running. gonequiet does.**
@@ -19,7 +16,7 @@ N8N_URL=http://localhost:5678 N8N_API_KEY=your-key npx gonequiet
 
 It runs outside n8n, reads through the public API with a read-only key, and you add nothing to your workflows.
 
-*An unofficial community project. Not affiliated with or endorsed by n8n.*
+*Version 0.1, tested end to end against n8n 2.50.8 only. An unofficial community project, not affiliated with or endorsed by n8n.*
 
 ## What it catches
 
@@ -165,19 +162,27 @@ The page has a JSON twin at `/api/status` and a `/healthz` endpoint that reports
 - One n8n instance per process. No user accounts, no history charts.
 - It was tested end to end on n8n 2.50.8 only.
 
-## How it was tested
+## How it was built and tested
 
-`VERIFICATION.md` has the real output: the unit tests, and an end-to-end run against a throwaway n8n in which a scheduled workflow was broken, the alert was captured, the workflow was repaired and the recovery was captured. It also lists what was not verified.
+gonequiet was written with an AI coding assistant (Claude Code). So that you do not have to take that on trust, [`VERIFICATION.md`](VERIFICATION.md) has the real output: the unit tests, and an end-to-end run against a throwaway n8n in which a scheduled workflow was broken, the alert was captured, the workflow was repaired and the recovery was captured. It also lists what was not verified.
 
 ```bash
 npm install
 npm test
 ```
 
+## Why this exists
+
+n8n's error workflow fires when a run fails. Nothing fires when a run never starts: the workflow still says active, there is no execution and no error. The question keeps coming up on the n8n forum, for example in [How do you catch a workflow that stops triggering entirely (no error, just no executions)?](https://community.n8n.io/t/how-do-you-catch-a-workflow-that-stops-triggering-entirely-no-error-just-no-executions/316953) and [Schedule Trigger silently stops firing after several days](https://community.n8n.io/t/schedule-trigger-silently-stops-firing-after-several-days-kubernetes-queue-mode/303072).
+
 ## Why not a heartbeat node in each workflow?
 
 That works, and it is the usual advice. It has to be added to every workflow, and it cannot warn you about a workflow nobody remembered to instrument. gonequiet reads the execution list, so every active workflow is covered from the first check.
 
+## False alarms and missed problems
+
+This is a first version. If it alerts when nothing was wrong, or stays quiet when something was, please [open an issue](https://github.com/techwithtk/gonequiet/issues) with the workflow's trigger type and what the status page showed for it.
+
 ## Licence
 
-MIT. See `LICENSE`.
+MIT. See [`LICENSE`](LICENSE).
