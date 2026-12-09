@@ -8,7 +8,7 @@
 
 A read-only watchdog that runs next to your self-hosted n8n. It alerts you when a workflow misses its schedule, keeps failing, or quietly returns nothing.
 
-[![Version](https://img.shields.io/badge/version-0.1.0-3ecf8e)](package.json)
+[![npm](https://img.shields.io/npm/v/gonequiet?color=3ecf8e)](https://www.npmjs.com/package/gonequiet)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%E2%89%A5%2020.12-339933?logo=node.js&logoColor=white)](#quick-start)
 [![Docker](https://img.shields.io/badge/docker-compose%20up-2496ED?logo=docker&logoColor=white)](#docker)
